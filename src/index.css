@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #2d2d2d;
+  --color-beryl: #2fb18d;
+}
