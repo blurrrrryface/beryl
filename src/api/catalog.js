@@ -1,0 +1,127 @@
+import { products } from "../data/products";
+import { products as initialProducts } from "../data/products";
+
+const STORAGE_KEY = "beryl_catalog_v1";
+
+//get item cards func
+export function getItemCards({
+  category = "",
+  search = "",
+  color = "",
+  isSale,
+  sort = "",
+  limit = products.length,
+  offset = 0,
+} = {}) {
+  const query = search.trim().toLowerCase();
+
+  let result = products.filter((item) => {
+    if (category && item.category.toLowerCase() !== category.toLowerCase()) {
+      return false;
+    }
+
+    if (query) {
+      const text =
+        `${item.name} ${item.brand} ${item.category} ${item.description}`.toLowerCase();
+      if (!text.includes(query)) return false;
+    }
+
+    return true;
+  });
+
+  if (sort === "priceLow") {
+    result = [...result].sort((a, b) => a.base_price - b.base_price);
+  } else if (sort === "priceHigh") {
+    result = [...result].sort((a, b) => b.base_price - a.base_price);
+  }
+
+  return {
+    items: result.slice(offset, offset + limit),
+    total: result.length,
+  };
+}
+
+//get 1 item func
+export function getItem(productId, variantId = "1") {
+  const main_item = products.find(
+    (p =
+      p.product_id === String(productId) && p.variant_id === String(variantId)),
+  );
+
+  if (!main_item) return null;
+
+  const same_item = products
+    .filter(
+      (p) =>
+        p.category === main_item.category &&
+        p.product_id !== main_item.product_id,
+    )
+    .slice(0, 4)
+    .map((p) => ({
+      product_id: p.product_id,
+      variant_id: p.variant_id,
+      name: p.name,
+      brand: p.brand,
+      img_name: p.img_name,
+      old_price: p.base_price,
+    }));
+
+  return {
+    main_item,
+    variant_of_items: [],
+    same_item,
+  };
+}
+
+//load items func
+export function loadProducts() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : initialProducts;
+  } catch {
+    return initialProducts;
+  }
+}
+
+function saveProducts(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+//create item func
+export function createProduct(variants) {
+  const current = loadProducts();
+  const productId = String(Date.now());
+
+  const newItems = variants.map((v, index) => ({
+    product_id: productId,
+    variant_id: String(index + 1),
+    name: v.productName,
+    brand: v.brand,
+    category: v.category,
+    color: v.color,
+    description: v.description,
+    base_price: v.basePrice,
+    discount_price: v.discountPrice,
+    size_to_quantity: v.sizes,
+    is_sale: v.isSale,
+    img_name: v.images[0] ?? "",
+    img_names: v.images,
+  }));
+
+  saveProducts([...newItems, ...current]);
+  return newItems;
+}
+
+export function deleteProductVariant(productId, variantId) {
+  const updated = loadProducts().filter(
+    (p) =>
+      !(
+        p.product_id === String(productId) && p.variant_id === String(variantId)
+      ),
+  );
+  saveProducts(updated);
+}
+
+export function resetCatalog() {
+  localStorage.removeItem(STORAGE_KEY);
+}
