@@ -47,12 +47,13 @@ export default function ItemData({ onSaveVariant }) {
     return () => images.forEach((file) => URL.revokeObjectURL(file.preview));
   }, [images]);
 
-  const files = images.map((file) => (
-    <div className="py-6 flex flex-col items-center p-4 justify-center w-36 h-36 rounded-[20px] border border-gray-300   text-gray-300 text-[14px] text-center">
+  const files = images.map((file, idx) => (
+    <div
+      key={`${file.path}-${idx}`}
+      className="py-6 flex flex-col items-center p-4 justify-center w-36 h-36 rounded-[20px] border border-gray-300   text-gray-300 text-[14px] text-center"
+    >
       <img className="h-18 w-18 object-cover" src={file.preview}></img>
-      <p className="text-[10px]" key={file.path}>
-        {file.path}
-      </p>
+      <p className="text-[10px]">{file.path}</p>
     </div>
   ));
 

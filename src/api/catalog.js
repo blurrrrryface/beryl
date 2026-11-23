@@ -1,7 +1,21 @@
-import { products } from "../data/products";
-import { products as initialProducts } from "../data/products";
+import { products } from "/data/products";
+import { products as initialProducts } from "/data/products";
 
 const STORAGE_KEY = "beryl_catalog_v1";
+
+//load items func
+export function loadProducts() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : initialProducts;
+  } catch {
+    return initialProducts;
+  }
+}
+
+function saveProducts(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
 
 //get item cards func
 export function getItemCards({
@@ -13,10 +27,19 @@ export function getItemCards({
   limit = products.length,
   offset = 0,
 } = {}) {
+  const products = loadProducts();
   const query = search.trim().toLowerCase();
 
   let result = products.filter((item) => {
     if (category && item.category.toLowerCase() !== category.toLowerCase()) {
+      return false;
+    }
+
+    if (typeof isSale === "boolean" && item.is_sale !== isSale) {
+      return false;
+    }
+
+    if (color && item.color.toLowerCase() !== color.toLowerCase()) {
       return false;
     }
 
@@ -35,17 +58,21 @@ export function getItemCards({
     result = [...result].sort((a, b) => b.base_price - a.base_price);
   }
 
+  const end = typeof limit === "number" ? offset + limit : result.length;
+
   return {
-    items: result.slice(offset, offset + limit),
+    items: result.slice(offset, end),
     total: result.length,
   };
 }
 
 //get 1 item func
 export function getItem(productId, variantId = "1") {
+  const products = loadProducts();
+
   const main_item = products.find(
-    (p =
-      p.product_id === String(productId) && p.variant_id === String(variantId)),
+    (p) =>
+      p.product_id === String(productId) && p.variant_id === String(variantId),
   );
 
   if (!main_item) return null;
@@ -71,20 +98,6 @@ export function getItem(productId, variantId = "1") {
     variant_of_items: [],
     same_item,
   };
-}
-
-//load items func
-export function loadProducts() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : initialProducts;
-  } catch {
-    return initialProducts;
-  }
-}
-
-function saveProducts(list) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 }
 
 //create item func
