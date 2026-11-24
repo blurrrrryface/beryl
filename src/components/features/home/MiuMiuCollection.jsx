@@ -9,14 +9,6 @@ export default function MiuMiuCollection() {
     brand: "MiuMIu",
     limit: 3,
   });
-  const items = miumiuProducts.map((item) => ({
-    product_id: item.product_id,
-    variant_id: item.variant_id,
-    name: item.name,
-    brand: item.brand,
-    img_name: item.img_name,
-    base_price: item.old_price,
-  }));
 
   return (
     <section className="relative w-full text-[#203340] bg-[#FFC3CB]">
@@ -34,7 +26,7 @@ export default function MiuMiuCollection() {
             VIEW MORE
           </button>
         </div>
-        <ProductList theme="miumiu" products={items}></ProductList>
+        <ProductList theme="miumiu" products={miumiuProducts}></ProductList>
       </div>
     </section>
   );
