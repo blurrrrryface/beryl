@@ -1,53 +1,12 @@
 import ProductList from "../features/productPage/ProductList";
-import { useState, useEffect } from "react";
+import { getItemCards } from "../../api/catalog";
+
 export default function NewSales({ title, search = "", isSale = false }) {
-  const [products, setProducts] = useState([]);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const fetchItem = async () => {
-    setLoading(true);
-    setError(null);
-
-    const params = new URLSearchParams({
-      limit: "9",
-      offset: "0",
-      isSale: String(isSale),
-    });
-
-    if (search) {
-      params.append("search", search);
-    }
-
-    try {
-      const response = await fetch(`/api/v0.1.0/get_item_list`);
-
-      if (!response.ok) {
-        throw new Error(`http error: ${response.status}`);
-      }
-
-      const data = await response.json();
-      console.log("received product: ", data);
-      setProducts(data.item_card_slice ?? []);
-    } catch (error) {
-      console.error("item fetch failed", error);
-      setError("Unable to fetch item");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchItem();
-  }, [search, isSale]);
-
-  if (loading) {
-    return <p className="flex text-8xl justify-center">Loading...</p>;
-  }
-
-  if (error) {
-    return <p className="flex text-8xl justify-center">{error}</p>;
-  }
+  const { items: products } = getItemCards({
+    search: search,
+    isSale: isSale,
+    limit: 12,
+  });
 
   return (
     <div className="w-full">

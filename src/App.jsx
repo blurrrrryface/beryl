@@ -9,14 +9,14 @@ import ProductPage from "./components/pages/ProductPage";
 import AdminPage from "./components/admin/AdminPage";
 import Layout from "./components/features/home/Layout";
 import AdminLayout from "./components/admin/AdminLayout";
-import WomenMain from "./components/pages/WomenMain";
-import Men from "./components/pages/Men";
-import Kids from "./components/pages/Kids";
+// import WomenMain from "./components/pages/WomenMain";
+// import Men from "./components/pages/Men";
+// import Kids from "./components/pages/Kids";
 import NewSales from "./components/pages/NewSales";
-import Shoes from "./components/pages/Shoes";
-import Jewerly from "./components/pages/Jewerly";
-import All from "./components/pages/All";
-import Accessories from "./components/pages/Accessories";
+// import Shoes from "./components/pages/Shoes";
+// import Jewerly from "./components/pages/Jewerly";
+// import All from "./components/pages/All";
+// import Accessories from "./components/pages/Accessories";
 
 const router = createBrowserRouter([
   {
