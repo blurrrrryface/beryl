@@ -3,14 +3,36 @@ import { products as initialProducts } from "/data/products";
 
 const STORAGE_KEY = "beryl_catalog_v1";
 
+function normalixeImgPath(src) {
+  if (!src) return "";
+  if (
+    src.startsWith("/") ||
+    src.startsWith("data:") ||
+    src.startsWith("http")
+  ) {
+    return src;
+  }
+  return "/" + src;
+}
+
 //load items func
 export function loadProducts() {
+  let list = initialProducts;
+
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : initialProducts;
+    if (saved) {
+      list = JSON.parse(saved);
+    }
   } catch {
-    return initialProducts;
+    list = initialProducts;
   }
+
+  return list.map((item) => ({
+    ...item,
+    img_name: normalixeImgPath(item.img_name),
+    img_names: (item.img_names ?? []).map(normalixeImgPath),
+  }));
 }
 
 function saveProducts(list) {
