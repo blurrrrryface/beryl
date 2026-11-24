@@ -9,16 +9,26 @@ import DrawDetailsPage from "../features/productPage/DrawDetailsPage";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getItem } from "../../api/catalog";
+import { useCart } from "../../context/CartContext";
 
 export default function ProductPage() {
   const { productId, variantId } = useParams();
   const [activeImage, setActiveImage] = useState(0);
-
+  const { addToCart } = useCart();
   useEffect(() => {
     setActiveImage(0);
+    const firstSize =
+      Object.keys(
+        getItem(productId, variantId)?.main_item?.size_to_quantity ?? {},
+      )[0] ?? "";
+    setSize(firstSize);
   }, [productId, variantId]);
 
   const product = getItem(productId, variantId);
+  const availableSizes = Object.keys(
+    product?.main_item?.size_to_quantity ?? {},
+  );
+  const [size, setSize] = useState(availableSizes[0] ?? "");
 
   if (!product.main_item) {
     return <p className="flex text-8xl justify-center">Product not found</p>;
@@ -105,7 +115,11 @@ export default function ProductPage() {
             <div className="mt-12 mb-2 flex justify-between">
               <label className="w-full">
                 Size:
-                <select className="w-full mt-2 px-6 py-2 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer hover:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)]">
+                <select
+                  value={size}
+                  onChange={(e) => setSize(e.target.value)}
+                  className="w-full mt-2 px-6 py-2 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer hover:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)]"
+                >
                   {Object.entries(main_item.size_to_quantity).map(([size]) => (
                     <option value={size} key={size}>
                       {size}
@@ -121,7 +135,10 @@ export default function ProductPage() {
               ${main_item.base_price}
             </h1>
             <div className="flex items-center gap-2">
-              <button className="h-11 bg-black rounded-4xl w-full text-white hover:bg-beryl transition cursor-pointer">
+              <button
+                className="h-11 bg-black rounded-4xl w-full text-white hover:bg-beryl transition cursor-pointer"
+                onClick={() => addToCart(main_item, size)}
+              >
                 Add to cart
               </button>
               <button className="bg-white p-3.5 border  border-gray-300 rounded-4xl hover:bg-beryl hover:border-white">

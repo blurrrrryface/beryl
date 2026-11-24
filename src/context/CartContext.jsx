@@ -24,7 +24,7 @@ function readCartFromLocalStorage() {
 }
 
 export function CartProvider({ children }) {
-  const [rawItems, setRawItems] = useState(readCartFromLocalStorage());
+  const [rawItems, setRawItems] = useState(readCartFromLocalStorage);
   const [promoCode, setPromoCode] = useState("");
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export function CartProvider({ children }) {
           img_name: product.img_name,
           unitPrice,
           maxStock,
-          totalPrice: unitPrice * rawItem.quantity,
+          lineTotal: unitPrice * rawItem.quantity,
         };
       })
       .filter(Boolean);

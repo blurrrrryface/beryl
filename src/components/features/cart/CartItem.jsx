@@ -1,6 +1,6 @@
 import { BsTrash } from "react-icons/bs";
 
-export default function CartItem() {
+export default function CartItem({ item, onRemove }) {
   return (
     <article className="w-full">
       <div className="w-full flex items-center">
@@ -9,22 +9,23 @@ export default function CartItem() {
       <div className=" my-4 flex justify-between gap-5 items-center">
         <div className="flex justify-between gap-6 items-center">
           <img
-            src="/reebok.png"
-            alt="reebok"
+            src={item.img_name}
+            alt={item.name}
             className="w-35 h-35 object-cover rounded-[20px]"
           ></img>
           <div className="">
-            <h1 className="text-[20px] font-semibold">
-              Reebok Zig Kinetika II
-            </h1>
-            <p>Color: Collegiate Green</p>
-            <p>Size:</p>
+            <h3 className="text-[20px] font-semibold">{item.name}</h3>
+            <p>Color: {item.color}</p>
+            <p>Size: {item.size}</p>
           </div>
         </div>
 
         <div></div>
-        <p className="font-semibold">$798</p>
-        <BsTrash className="text-[20px] hover:text-beryl transition" />
+        <p className="font-semibold">{item.unitPrice}</p>
+        <BsTrash
+          onClick={() => onRemove(item.cartKey)}
+          className="text-[20px] hover:text-beryl transition"
+        />
       </div>
     </article>
   );

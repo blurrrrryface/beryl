@@ -1,6 +1,9 @@
 import CartItem from "./CartItem";
+import { useCart } from "../../../context/CartContext";
 
 export default function CartList() {
+  const { items, removeFromCart } = useCart();
+
   return (
     <div className="flex-1 border border-gray-300 px-6 py-2 text-black">
       <div className="grid grid-cols-[420px_180px_100px] gap-4 items-center font-semibold pb-2">
@@ -10,19 +13,27 @@ export default function CartList() {
       </div>
 
       <ul>
-        <li>
-          <CartItem />
-        </li>
-        <li>
-          <CartItem />
-        </li>
-        <li>
-          <CartItem />
-        </li>
-        <li>
-          <CartItem />
-        </li>
+        {items.map((item) => (
+          <li key={item.cartKey}>
+            <CartItem item={item} onRemove={removeFromCart} />
+          </li>
+        ))}
       </ul>
+
+      {/* <ul>
+        <li>
+          <CartItem />
+        </li>
+        <li>
+          <CartItem />
+        </li>
+        <li>
+          <CartItem />
+        </li>
+        <li>
+          <CartItem />
+        </li>
+      </ul> */}
     </div>
   );
 }
