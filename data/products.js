@@ -553,180 +553,34 @@ const catalog = [
   ],
 ];
 
-// Преобразование каталога в формат Go API
-const productsToSeed = catalog.map((item) => {
+export const products = catalog.map((item, index) => {
   const [
-    productName,
+    name,
     category,
     color,
     description,
-    basePrice,
-    discountPrice,
-    sizes,
-    isSale,
+    base_price,
+    discount_price,
+    size_to_quantity,
+    is_sale,
     images,
   ] = item;
 
+  const img_names = images.map((img) => `img/${img}`);
+
   return {
-    variants: [
-      {
-        productName,
-        brand: "Beryl Edit",
-        category,
-        color,
-        description,
-        basePrice,
-        discountPrice,
-        sizes,
-        isSale,
-        images,
-      },
-    ],
+    product_id: String(index + 1),
+    variant_id: "1",
+    name,
+    brand: "Beryl Edit",
+    category,
+    color,
+    description,
+    base_price,
+    discount_price,
+    size_to_quantity,
+    is_sale,
+    img_name: img_names[0] ?? "",
+    img_names,
   };
 });
-
-// Загрузка настоящих файлов изображений
-async function fetchFile(imageName) {
-  const response = await fetch(`/img/${encodeURIComponent(imageName)}`);
-
-  if (!response.ok) {
-    throw new Error(`${imageName}: HTTP ${response.status}`);
-  }
-
-  const blob = await response.blob();
-
-  if (!blob.type.startsWith("image/")) {
-    throw new Error(`${imageName}: server returned ${blob.type}`);
-  }
-
-  if (blob.size === 0) {
-    throw new Error(`${imageName}: empty file`);
-  }
-
-  // Проверка, что файл действительно декодируется
-  const objectUrl = URL.createObjectURL(blob);
-
-  try {
-    const image = new Image();
-    image.src = objectUrl;
-    await image.decode();
-  } catch {
-    throw new Error(`${imageName}: invalid image data`);
-  } finally {
-    URL.revokeObjectURL(objectUrl);
-  }
-
-  return new File([blob], imageName, {
-    type: blob.type,
-  });
-}
-
-// Отправка товаров через Go API
-let seedRunning = false;
-
-async function runFormDataSeed(start = 0, end = productsToSeed.length) {
-  if (seedRunning) {
-    throw new Error("Seed is already running");
-  }
-
-  if (
-    !Number.isInteger(start) ||
-    !Number.isInteger(end) ||
-    start < 0 ||
-    end > productsToSeed.length ||
-    start >= end
-  ) {
-    throw new Error("Invalid item range");
-  }
-
-  seedRunning = true;
-
-  let successCount = 0;
-  let failedCount = 0;
-
-  const results = [];
-
-  try {
-    for (let pIndex = start; pIndex < end; pIndex++) {
-      const product = productsToSeed[pIndex];
-      const name = product.variants[0].productName;
-
-      try {
-        const submitData = new FormData();
-
-        const dataArray = product.variants.map((variant, index) => {
-          const { images, ...rest } = variant;
-
-          return {
-            ...rest,
-            id: index + 1,
-          };
-        });
-
-        submitData.append("data", JSON.stringify(dataArray));
-
-        // Порядок append соответствует images
-        for (let vIndex = 0; vIndex < product.variants.length; vIndex++) {
-          const variant = product.variants[vIndex];
-          const photoKey = `photos_${vIndex + 1}`;
-
-          for (const imgName of variant.images) {
-            const file = await fetchFile(imgName);
-
-            submitData.append(photoKey, file);
-
-            console.log(`[PHOTO] ${photoKey}: ${imgName}`);
-          }
-        }
-
-        const response = await fetch(
-          "http://localhost:8080/api/v0.1.0/create_item",
-          {
-            method: "POST",
-            body: submitData,
-          },
-        );
-
-        if (!response.ok) {
-          const errorText = await response.text();
-
-          throw new Error(`HTTP ${response.status}: ${errorText}`);
-        }
-
-        successCount++;
-
-        results.push({
-          number: pIndex + 1,
-          name,
-          status: "success",
-        });
-
-        console.log(`[SUCCESS ${pIndex + 1}/${productsToSeed.length}] ${name}`);
-      } catch (error) {
-        failedCount++;
-
-        results.push({
-          number: pIndex + 1,
-          name,
-          status: "failed",
-          reason: String(error),
-        });
-
-        console.error(`[FAILED ${pIndex + 1}] ${name}`, error);
-      }
-    }
-
-    console.table(results);
-
-    console.log("========== SEED FINISHED ==========");
-    console.log(`Successful: ${successCount}`);
-    console.log(`Failed: ${failedCount}`);
-
-    return results;
-  } finally {
-    seedRunning = false;
-  }
-}
-
-// Ручной запуск из консоли браузера
-window.runSeed = runFormDataSeed;

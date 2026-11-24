@@ -18,7 +18,7 @@ export default function ProductCard({ product = [], theme = "default" }) {
         >
           {product.img_name ? (
             <img
-              src={`/${product.img_name}`}
+              src={product.img_name}
               alt={product.name}
               className="w-full h-115 object-cover rounded-[20px]"
             ></img>

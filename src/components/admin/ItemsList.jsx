@@ -1,4 +1,6 @@
-export default function ItemsList({ items = [] }) {
+import { BsTrash } from "react-icons/bs";
+
+export default function ItemsList({ items = [], onDeleteItem }) {
   //protection from errors if we got not an array
   const safeItems = Array.isArray(items) ? items : [];
 
@@ -44,6 +46,9 @@ export default function ItemsList({ items = [] }) {
           <th scope="col" className="py-3 px-4">
             Sale
           </th>
+          <th scope="col" className="py-3 px-4">
+            Action
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -55,11 +60,11 @@ export default function ItemsList({ items = [] }) {
           </tr>
         ) : (
           safeItems.map((item) => (
-            <tr key={item.id}>
+            <tr key={`${item.product_id} - ${item.variant_id}`}>
               <td className="py-3 px-4 align-middle">
                 {item.img_name ? (
                   <img
-                    src={`/${item.img_name}`}
+                    src={item.img_name}
                     alt={item.name}
                     className="w-20 h-29 object-cover "
                   ></img>
@@ -83,7 +88,15 @@ export default function ItemsList({ items = [] }) {
                   : "N/A"}
               </td>
               <td className="py-3 px-4 align-middle">{item.color}</td>
-              <td className="py-3 px-4 align-middle">{item.sales}</td>
+              <td className="py-3 px-4 align-middle">
+                {item.is_sale ? "Yes" : "No"}
+              </td>
+              <td className="py-3 px-4 align-middle ">
+                <BsTrash
+                  className="hover:text-beryl transition cursor-pointer"
+                  onClick={() => onDeleteItem(item.product_id, item.variant_id)}
+                />
+              </td>
             </tr>
           ))
         )}
