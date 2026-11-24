@@ -24,7 +24,7 @@ export default function CartItem({ item, onRemove }) {
         <p className="font-semibold">{item.unitPrice}</p>
         <BsTrash
           onClick={() => onRemove(item.cartKey)}
-          className="text-[20px] hover:text-beryl transition"
+          className="text-[20px] hover:text-beryl transition cursor-pointer"
         />
       </div>
     </article>
