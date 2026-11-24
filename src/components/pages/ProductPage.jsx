@@ -12,53 +12,7 @@ import { getItem } from "../../api/catalog";
 
 export default function ProductPage() {
   const { productId, variantId } = useParams();
-  // const [product, setProduct] = useState(null);
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState(null);
   const [activeImage, setActiveImage] = useState(0);
-
-  // const fetchItem = async () => {
-  //   setLoading(true);
-  //   setError(null);
-
-  //   const params = new URLSearchParams({
-  //     variant_id: variantId,
-  //     product_id: productId,
-  //   });
-
-  //   try {
-  //     const response = await fetch(`/api/v0.1.0/get_item?${params}`);
-
-  //     if (!response.ok) {
-  //       throw new Error(`http error: ${response.status}`);
-  //     }
-
-  //     const data = await response.json();
-  //     console.log("received product: ", data);
-  //     setProduct(data);
-  //   } catch (error) {
-  //     console.error("item fetch failed", error);
-  //     setError("Unable to fetch item");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   fetchItem();
-  // }, [variantId, productId]);
-
-  // if (loading) {
-  //   return <p className="flex text-8xl justify-center">Loading...</p>;
-  // }
-
-  // if (error) {
-  //   return <p className="flex text-8xl justify-center">{error}</p>;
-  // }
-
-  // if (!product?.main_item) {
-  //   return <p className="flex text-8xl justify-center">Product not found</p>;
-  // }
 
   useEffect(() => {
     setActiveImage(0);
