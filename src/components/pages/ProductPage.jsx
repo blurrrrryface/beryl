@@ -49,6 +49,8 @@ export default function ProductPage() {
   const nextImageIndex =
     images.length > 0 ? (activeImage + 1) % images.length : 0;
 
+  const currentStock = main_item.size_to_quantity?.[size] ?? 0;
+
   return (
     <main>
       <div className="w-full px-9 text-black">
@@ -129,7 +131,11 @@ export default function ProductPage() {
               </label>
             </div>
 
-            <p className="text-[14px] text-red-500 mt-2">Only 1 left</p>
+            {currentStock > 0 && currentStock < 2 ? (
+              <p className="text-[14px] text-red-500 mt-2">
+                Only {currentStock} left
+              </p>
+            ) : null}
 
             <h1 className="mt-4 mb-2 text-2xl font-semibold">
               ${main_item.base_price}
