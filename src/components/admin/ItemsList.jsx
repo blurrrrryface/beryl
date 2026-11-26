@@ -4,23 +4,6 @@ export default function ItemsList({ items = [], onDeleteItem }) {
   //protection from errors if we got not an array
   const safeItems = Array.isArray(items) ? items : [];
 
-  // {
-  //           "id": "b961d6ab-fa27-4ab4-9403-2e020486c72d",
-  //           "product_id": "6b6e86e4-ca1f-4eca-8545-9258bdcc058c",
-  //           "brand": "Zara",
-  //           "name": "Dress",
-  //           "category": "Dress",
-  //           "base_price": 12323,
-  //           "discount_price": 0,
-  //           "size_to_quantity": {
-  //               "l": 23,
-  //               "s": 12
-  //           },
-  //           "color": "blue",
-  //           "img_name": "static/img/1789682854302103557.jpg",
-  //           "sales": 0
-  //       },
-
   return (
     <table className="w-full overflow-x-auto text-center">
       <thead>

@@ -1,7 +1,4 @@
-import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
-// import { BsImage } from "react-icons/bs";
-// import { BsTrash } from "react-icons/bs";
+import { useState } from "react";
 import { TbSearch } from "react-icons/tb";
 import ItemsList from "./ItemsList";
 import ItemData from "./ItemData";
@@ -27,20 +24,6 @@ export default function AdminPage() {
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
   const [items, setItems] = useState(() => loadProducts());
-
-  // const fetchItems = async () => {
-  //   try {
-  //     const res = await fetch("/api/v0.1.0/get_item_list");
-  //     const data = await res.json();
-  //     setItems(data.item_card_slice || []);
-  //   } catch (error) {
-  //     console.error("error getting items");
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   fetchItems();
-  // }, []);
 
   //add variant
   const handleAddVariant = (newVariant) => {
@@ -82,58 +65,6 @@ export default function AdminPage() {
     deleteProductVariant(productId, variantId);
     setItems(loadProducts());
   };
-
-  // const handlePostItems = async () => {
-  //   const submitData = new FormData();
-
-  //   const dataArray = variantsArray.map((variant, index) => {
-  //     const { images, id, ...rest } = variant;
-
-  //     return {
-  //       ...rest,
-  //       id: index + 1,
-  //     };
-  //   });
-
-  //   submitData.append("data", JSON.stringify(dataArray));
-
-  //   // images.forEach((file) => {
-  //   //   submitData.append("photos_1", file);
-  //   // });
-
-  //   variantsArray.forEach((variant, index) => {
-  //     if (variant.images && variant.images.length > 0) {
-  //       variant.images.forEach((file) => {
-  //         const photoKey = `photos_${index + 1}`;
-  //         submitData.append(photoKey, file);
-  //       });
-  //     }
-  //   });
-
-  //   for (let [key, value] of submitData.entries()) {
-  //     console.log(`FormData ключ: ${key}`, value);
-  //   }
-  //   try {
-  //     const response = await fetch("/api/v0.1.0/create_item", {
-  //       method: "POST",
-  //       body: submitData,
-  //     });
-
-  //     if (!response.ok) {
-  //       throw new Error("Network error");
-  //     }
-  //     const result = await response.json();
-  //     console.log(result);
-  //     await fetchItems();
-
-  //     setVariantsArray([]);
-  //   } catch (error) {
-  //     console.error("[ERROR]", error);
-  //     setError("Failed to save the item. Try again.");
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
 
   return (
     <main className="px-9 w-full text-black">

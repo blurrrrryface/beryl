@@ -1,7 +1,4 @@
-import ProductCard from "../productPage/ProductCard";
 import ProductList from "../productPage/ProductList";
-import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
-import { useState, useEffect } from "react";
 import { getItemCards } from "../../../api/catalog";
 
 export default function MiuMiuCollection() {

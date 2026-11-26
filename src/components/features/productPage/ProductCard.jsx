@@ -1,7 +1,9 @@
 import { BsBag } from "react-icons/bs";
 import { Link } from "react-router-dom";
+import { useCart } from "../../../context/CartContext";
 
 export default function ProductCard({ product = [], theme = "default" }) {
+  const { addToCart } = useCart();
   const isMiuMiu = theme === "miumiu";
   const shadowClass = isMiuMiu
     ? "hover:shadow-[0_0_30px_0px_rgba(194,91,113,0.9)]"
@@ -36,7 +38,19 @@ export default function ProductCard({ product = [], theme = "default" }) {
               <span>$</span>
               {product.base_price}
             </p>
-            <BsBag className={`cursor-pointer ${iconHoverClass} transition`} />
+            <BsBag
+              className={`cursor-pointer ${iconHoverClass} transition`}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const firstAvailableSize = Object.entries(
+                  product.size_to_quantity ?? {},
+                ).find(([, quantity]) => quantity > 0)?.[0];
+                if (firstAvailableSize) {
+                  addToCart(product, firstAvailableSize);
+                }
+              }}
+            />
           </div>
         </article>
       </Link>

@@ -1,7 +1,4 @@
-import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
-import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
-import { Link } from "react-router-dom";
 
 export default function ProductList({
   products = [],
