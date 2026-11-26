@@ -171,7 +171,7 @@ export function CartProvider({ children }) {
   const discountTotal = subTotal - discountAmount;
 
   const salesTax = items.length > 0 ? +(discountTotal * 0.07).toFixed(2) : 0;
-  const deliveryFee = items.length > 0 ? (discountTotal >= 500 ? 0 : 10) : 0;
+  const deliveryFee = items.length > 0 ? (discountTotal >= 2000 ? 0 : 10) : 0;
   const total = +(discountTotal + salesTax + deliveryFee).toFixed(2);
 
   const value = {
