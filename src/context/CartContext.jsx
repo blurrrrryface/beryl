@@ -54,6 +54,7 @@ export function CartProvider({ children }) {
           name: product.brand,
           color: product.color,
           img_name: product.img_name,
+          availableSizes: product.size_to_quantity ?? {},
           unitPrice,
           maxStock,
           lineTotal: unitPrice * rawItem.quantity,
@@ -92,6 +93,32 @@ export function CartProvider({ children }) {
       ];
     });
     return { ok: true, message: "Item added to cart." };
+  };
+
+  const updateSize = (oldCartKey, newSize) => {
+    setRawItems((prev) => {
+      const target = prev.find((item) => item.cartKey === oldCartKey);
+      if (!target || target.size === newSize) return prev;
+
+      const newCartKey = `${target.product_id}_${target.variant_id}_${newSize}`;
+      const existing = prev.find((item) => item.cartKey === newCartKey);
+
+      if (existing) {
+        return prev
+          .filter((item) => item.cartKey !== oldCartKey)
+          .map((item) =>
+            item.cartKey === newCartKey
+              ? { ...item, quantity: item.quantity + target.quantity }
+              : item,
+          );
+      }
+
+      return prev.map((item) =>
+        item.cartKey === oldCartKey
+          ? { ...item, size: newSize, cartkey: newCartKey }
+          : item,
+      );
+    });
   };
 
   const updateQuantity = (cartKey, newQuantity) => {
@@ -157,6 +184,7 @@ export function CartProvider({ children }) {
     deliveryFee,
     total,
     addToCart,
+    updateSize,
     updateQuantity,
     removeFromCart,
     clearCart,
