@@ -10,19 +10,19 @@ export default function Header() {
         <nav className="flex items-center gap-7">
           <Link
             className="text-[20px] text-black hover:text-beryl focus:text-beryl transition"
-            to="women"
+            to="/women"
           >
             WOMEN
           </Link>
           <Link
             className=" font-regular text-[20px] text-black hover:text-beryl active:text-beryl transition"
-            to="men"
+            to="/men"
           >
             MEN
           </Link>
           <NavLink
             className="text-[20px] text-black hover:text-beryl active:text-beryl transition"
-            to="kids"
+            to="/kids"
           >
             KIDS
           </NavLink>
@@ -83,22 +83,22 @@ export default function Header() {
         </search>
 
         <nav className="flex justify-center gap-5 text-black text-[16px]">
-          <NavLink className="hover:text-beryl transition" to="newSales">
+          <NavLink className="hover:text-beryl transition" to="/newSales">
             NEW&SALES
           </NavLink>
-          <NavLink className="hover:text-beryl transition" to="shoes">
+          <NavLink className="hover:text-beryl transition" to="/shoes">
             SHOES
           </NavLink>
-          <NavLink className="hover:text-beryl transition" to="jewerly">
+          <NavLink className="hover:text-beryl transition" to="/jewerly">
             JEWERLY
           </NavLink>
-          <NavLink className="hover:text-beryl transition" to="all">
+          <NavLink className="hover:text-beryl transition" to="/all">
             ALL
           </NavLink>
-          <NavLink className="hover:text-beryl transition" to="accessories">
+          <NavLink className="hover:text-beryl transition" to="/accessories">
             ACCESSORIES
           </NavLink>
-          <NavLink className="hover:text-beryl transition" to="women">
+          <NavLink className="hover:text-beryl transition" to="/women">
             CLOTHING
           </NavLink>
         </nav>
