@@ -3,7 +3,6 @@ import { CartProvider } from "./context/CartContext";
 
 import SignUp from "./components/pages/SignUp";
 import Login from "./components/pages/Login";
-import ProductCard from "./components/features/productPage/ProductCard";
 import Women from "./components/pages/Women";
 import Cart from "./components/pages/Cart";
 import ProductPage from "./components/pages/ProductPage";
@@ -28,10 +27,6 @@ const router = createBrowserRouter([
       {
         path: "login",
         element: <Login />,
-      },
-      {
-        path: "productCart",
-        element: <ProductCard />,
       },
       {
         path: "cart",
@@ -63,8 +58,8 @@ const router = createBrowserRouter([
         element: <NewSales key="shoes" title="SHOES" search="shoes" />,
       },
       {
-        path: "jewerly",
-        element: <NewSales key="jewerly" title="JEWERLY" search="jewerly" />,
+        path: "jewelry",
+        element: <NewSales key="jewelry" title="JEWELRY" search="jewelry" />,
       },
       {
         path: "all",
@@ -73,7 +68,11 @@ const router = createBrowserRouter([
       {
         path: "accessories",
         element: (
-          <NewSales key="accesories" title="ACCESORIES" search="accesories" />
+          <NewSales
+            key="accessories"
+            title="ACCESSORIES"
+            search="accessories"
+          />
         ),
       },
     ],

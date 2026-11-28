@@ -30,7 +30,7 @@ export default function ProductPage() {
   );
   const [size, setSize] = useState(availableSizes[0] ?? "");
 
-  if (!product.main_item) {
+  if (!product || !product.main_item) {
     return <p className="flex text-8xl justify-center">Product not found</p>;
   }
 
