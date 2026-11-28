@@ -102,20 +102,31 @@ export function CartProvider({ children }) {
 
       const newCartKey = `${target.product_id}_${target.variant_id}_${newSize}`;
       const existing = prev.find((item) => item.cartKey === newCartKey);
+      const hydrated = items.find((item) => item.cartKey === oldCartKey);
+      const maxStock = Number(hydrated?.availableSizes?.[newSize] ?? 0);
 
       if (existing) {
         return prev
           .filter((item) => item.cartKey !== oldCartKey)
-          .map((item) =>
-            item.cartKey === newCartKey
-              ? { ...item, quantity: item.quantity + target.quantity }
-              : item,
-          );
+          .map((item) => {
+            const stockQty = Math.min(
+              item.quantity + target.quantity,
+              maxStock,
+            );
+            return item.cartKey === newCartKey
+              ? { ...item, quantity: stockQty }
+              : item;
+          });
       }
 
       return prev.map((item) =>
         item.cartKey === oldCartKey
-          ? { ...item, size: newSize, cartkey: newCartKey }
+          ? {
+              ...item,
+              size: newSize,
+              cartKey: newCartKey,
+              quantity: Math.min(item.quantity, maxStock),
+            }
           : item,
       );
     });
