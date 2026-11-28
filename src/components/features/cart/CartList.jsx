@@ -52,7 +52,7 @@ export default function CartList() {
                 >
                   {Object.entries(item.availableSizes ?? {}).map(
                     ([size, qty]) => (
-                      <option value={size} key={size} disavled={qty <= 0}>
+                      <option value={size} key={size} disabled={qty <= 0}>
                         {size} {qty <= 0 ? "(Out of stock)" : ""}
                       </option>
                     ),
