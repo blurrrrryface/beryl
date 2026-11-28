@@ -3,7 +3,6 @@ import { CartProvider } from "./context/CartContext";
 
 import SignUp from "./components/pages/SignUp";
 import Login from "./components/pages/Login";
-import ProductCard from "./components/features/productPage/ProductCard";
 import Women from "./components/pages/Women";
 import Cart from "./components/pages/Cart";
 import ProductPage from "./components/pages/ProductPage";
@@ -28,10 +27,6 @@ const router = createBrowserRouter([
       {
         path: "login",
         element: <Login />,
-      },
-      {
-        path: "productCart",
-        element: <ProductCard />,
       },
       {
         path: "cart",
