@@ -48,10 +48,10 @@ export default function Header() {
           <NavLink to="cart">
             <BsCart2 className="text-black text-[20px] hover:text-beryl transition" />
           </NavLink>
-          <NavLink to="./WishList">
+          <NavLink to="/women">
             <BsHeart className="text-black text-[18px] stroke-[0.2] mt-1.5 hover:text-beryl transition" />
           </NavLink>
-          <NavLink to="./UserProfile">
+          <NavLink to="/login">
             <BsPerson className="text-black text-[22px] mt-1 hover:text-beryl transition" />
           </NavLink>
         </div>
