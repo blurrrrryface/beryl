@@ -35,7 +35,7 @@ export default function Header() {
         >
           <div className="flex items-center">
             <img
-              src="public/beryl.png"
+              src="/beryl.png"
               className="object-cover h-14 w-10"
               alt="beryl"
             />
