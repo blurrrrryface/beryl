@@ -89,8 +89,8 @@ export default function Header() {
           <NavLink className="hover:text-beryl transition" to="/shoes">
             SHOES
           </NavLink>
-          <NavLink className="hover:text-beryl transition" to="/jewerly">
-            JEWERLY
+          <NavLink className="hover:text-beryl transition" to="/jewelry">
+            JEWELRY
           </NavLink>
           <NavLink className="hover:text-beryl transition" to="/all">
             ALL

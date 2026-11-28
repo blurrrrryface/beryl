@@ -63,8 +63,8 @@ const router = createBrowserRouter([
         element: <NewSales key="shoes" title="SHOES" search="shoes" />,
       },
       {
-        path: "jewerly",
-        element: <NewSales key="jewerly" title="JEWERLY" search="jewerly" />,
+        path: "jewelry",
+        element: <NewSales key="jewelry" title="JEWELRY" search="jewelry" />,
       },
       {
         path: "all",
@@ -73,7 +73,11 @@ const router = createBrowserRouter([
       {
         path: "accessories",
         element: (
-          <NewSales key="accesories" title="ACCESORIES" search="accesories" />
+          <NewSales
+            key="accessories"
+            title="ACCESSORIES"
+            search="accessories"
+          />
         ),
       },
     ],
