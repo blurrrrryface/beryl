@@ -1,11 +1,18 @@
 import ProductList from "../features/productPage/ProductList";
 import { getItemCards } from "../../api/catalog";
+import { useState } from "react";
 
-export default function NewSales({ title, search = "", isSale = false }) {
-  const { items: products } = getItemCards({
+export default function NewSales({ title, search = "", isSale }) {
+  const [sort, setSort] = useState("");
+  const [color, setColor] = useState("");
+  const [limit, setLimit] = useState(12);
+
+  const { items: products, total } = getItemCards({
     search: search,
     isSale: isSale,
-    limit: 12,
+    sort,
+    color,
+    limit,
   });
 
   return (
@@ -15,14 +22,23 @@ export default function NewSales({ title, search = "", isSale = false }) {
         <div className="flex items-center justify-between">
           <div className="flex justify-between gap-6 items-center">
             <p>Sort by:</p>
-            <select className="bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition">
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              className="bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition"
+            >
+              <option value="">Default</option>
               <option value="priceLow">Low price</option>
               <option value="priceHigh">High price</option>
-              <option value="new">New</option>
             </select>
 
             <p>Color:</p>
-            <select className="bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition">
+            <select
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+              className="bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition"
+            >
+              <option value="">All colors</option>
               <option value="black">Black</option>
               <option value="red">Red</option>
               <option value="green">Green</option>
@@ -36,7 +52,7 @@ export default function NewSales({ title, search = "", isSale = false }) {
 
           <p>
             Showing <span className="font-semibold">{products.length}</span>{" "}
-            results from total <span className="font-semibold">127</span>
+            results from total <span className="font-semibold">{total}</span>
           </p>
         </div>
       </div>
@@ -45,8 +61,10 @@ export default function NewSales({ title, search = "", isSale = false }) {
 
       <div className="w-full flex justify-center mt-18 mb-32">
         <button
-          className="h-11 w-100 bg-black rounded-4xl text-white hover:bg-beryl transition cursor-pointer"
+          className="h-11 w-100 bg-black rounded-4xl disabled:opacity-50 disabled:cursor-not-allowed text-white hover:bg-beryl transition cursor-pointer"
           type="button"
+          onClick={() => setLimit((prev) => prev + 12)}
+          disabled={products.length >= total}
         >
           Show more
         </button>
