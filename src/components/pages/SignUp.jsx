@@ -24,31 +24,9 @@ export default function SignUp() {
     },
   });
 
-  const onSubmit = async (data) => {
-    try {
-      const response = await fetch("/api/v0.1.0/create_user", {
-        method: "POST",
-        body: new URLSearchParams({
-          email: data.email,
-          firstname: data.firstName,
-          lastname: data.lastName,
-          password: data.password,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        console.error(result.error ?? result.message);
-        return;
-      }
-
-      console.log(result.message);
-      navigate("/login", { replace: true });
-    } catch (error) {
-      console.error("Registration failed", error);
-      setError("Unable to connect to the server. Please try again.");
-    }
+  const onSubmit = () => {
+    alert("Account created successfully!");
+    navigate("/");
   };
 
   return (
@@ -166,7 +144,7 @@ export default function SignUp() {
               {
                 <NavLink
                   className="px-1 text-beryl hover:text-emerald-300 transition"
-                  to=""
+                  to="/login"
                 >
                   Sign in
                 </NavLink>

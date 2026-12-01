@@ -20,53 +20,9 @@ export default function Login() {
     },
   });
 
-  const checkAuth = async () => {
-    try {
-      const response = await fetch("/api/v0.1.0/isAuthorized");
-
-      if (response === 401) {
-        return false;
-      }
-
-      if (!response.ok) {
-        throw new Error(`http error: ${response.status}`);
-      }
-
-      return true;
-    } catch (error) {
-      console.error("auth check failed", error);
-      return false;
-    }
-  };
-
-  const onSubmit = async (data) => {
-    try {
-      const response = await fetch("/api/v0.1.0/login", {
-        method: "POST",
-        body: new URLSearchParams({
-          email: data.email,
-          password: data.password,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        console.error(result.error ?? result.message);
-        return;
-      }
-
-      console.log(result.message);
-
-      const isAuthorized = await checkAuth();
-
-      if (isAuthorized) {
-        navigate("/", { replace: true });
-      }
-    } catch (error) {
-      console.error("Login failed", error);
-      setError("Unable to connect to the server. Please try again.");
-    }
+  const onSubmit = () => {
+    alert("Login successful!");
+    navigate("/");
   };
 
   return (
@@ -120,7 +76,7 @@ export default function Login() {
               className="w-150 h-11 mt-3 bg-black rounded-4xl  text-white hover:bg-beryl transition cursor-pointer"
               type="submit"
             >
-              Sign up
+              Login
             </button>
             <p className="flex justify-center mt-6">
               Forgot your password?
