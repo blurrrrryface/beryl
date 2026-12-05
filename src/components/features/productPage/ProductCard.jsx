@@ -12,48 +12,48 @@ export default function ProductCard({ product = [], theme = "default" }) {
   const iconHoverClass = isMiuMiu ? "hover:text-[#C25B71]" : "hover:text-beryl";
 
   return (
-    <li className="list-none">
-      <Link to={`/product/${product.product_id}/${product.variant_id}`}>
-        <article
-          className={`h-150 w-85 rounded-[20px] 
-       hover:-translate-y-2 transition bg-white ${shadowClass} cursor-pointer`}
-        >
-          {product.img_name ? (
-            <img
-              src={product.img_name}
-              alt={product.name}
-              className="w-full h-115 object-cover rounded-[20px]"
-            ></img>
-          ) : (
-            <div>No img</div>
-          )}
+    <Link
+      to={`/product/${product.product_id}/${product.variant_id}`}
+      className="block h-full"
+    >
+      <article
+        className={`h-full flex flex-col w-full rounded-2xl lg:rounded-[20px] pb-3 lg:pb-5 hover:-translate-y-2 transition bg-white ${shadowClass} cursor-pointer`}
+      >
+        {product.img_name ? (
+          <img
+            src={product.img_name}
+            alt={product.name}
+            className="w-full aspect-3/4 object-cover rounded-2xl lg:rounded-[20px]"
+          ></img>
+        ) : (
+          <div>No img</div>
+        )}
 
-          <h2 className="text-[16px] font-bold mt-4 mx-6">
-            {product.name + " " + product.brand}
-          </h2>
-          <hr className="border-t border-gray-300 my-4 w-78 mx-auto" />
-          <div className="flex justify-between gap-5 items-center mx-6 text-[20px]">
-            <p>
-              {" "}
-              <span>$</span>
-              {product.base_price}
-            </p>
-            <BsBag
-              className={`cursor-pointer ${iconHoverClass} transition`}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const firstAvailableSize = Object.entries(
-                  product.size_to_quantity ?? {},
-                ).find(([, quantity]) => quantity > 0)?.[0];
-                if (firstAvailableSize) {
-                  addToCart(product, firstAvailableSize);
-                }
-              }}
-            />
-          </div>
-        </article>
-      </Link>
-    </li>
+        <h2 className="text-base lg:text-[16px] font-bold mb-2.5 lg:mb-4 mt-2.5 mx-3 lg:mt-4 lg:mx-6 line-clamp-2">
+          {product.name + " " + product.brand}
+        </h2>
+        <hr className="border-t border-gray-300 my-2.5 lg:my-4 mx-3 lg:mx-6 mt-auto" />
+        <div className="flex justify-between items-center mx-3 lg:mx-6 text-base lg:text-[20px]">
+          <p>
+            {" "}
+            <span>$</span>
+            {product.base_price}
+          </p>
+          <BsBag
+            className={`cursor-pointer ${iconHoverClass} transition`}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const firstAvailableSize = Object.entries(
+                product.size_to_quantity ?? {},
+              ).find(([, quantity]) => quantity > 0)?.[0];
+              if (firstAvailableSize) {
+                addToCart(product, firstAvailableSize);
+              }
+            }}
+          />
+        </div>
+      </article>
+    </Link>
   );
 }
