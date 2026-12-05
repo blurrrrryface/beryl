@@ -130,7 +130,7 @@ export default function Header() {
         </Link>
       </div>
 
-      <div className="lg:hidden flex items-center justify-between gap-2 pt-3">
+      <div className="lg:hidden flex items-center justify-between gap-2 pt-2">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsOpen((prev) => !prev)}
@@ -165,7 +165,7 @@ export default function Header() {
         </div>
 
         <div className="flex items-center justify-end gap-5">
-          <div className="h-6 w-0.5 bg-gray-300"></div>
+          <div className="h-6 w-px bg-gray-200"></div>
           <Link
             className="relative flex items-center justify-center"
             to="/cart"
