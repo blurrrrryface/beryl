@@ -6,7 +6,7 @@ export default function CartList() {
 
   return (
     <div className="w-full lg:flex-1 min-w-0 md:border md:border-gray-300">
-      <div className="hidden md:grid md:grid-cols-[120px_1fr_120px_90px_48px] gap-4 py-3 px-4 border-b">
+      <div className="hidden md:grid md:grid-cols-[120px_1fr_120px_90px_48px] gap-4 py-3 px-4 border-b border-gray-300">
         <span>Item</span>
         <span>Details</span>
         <span className="text-center">Quantity</span>
