@@ -30,129 +30,125 @@ export default function SignUp() {
   };
 
   return (
-    <div>
-      <div
-        className="w-full min-h-screen bg-no-repeat bg-right bg-contain text-black"
-        style={{
-          backgroundImage: "url('/backgroundEllipse.png')",
-        }}
-      >
-        <div className="flex justify-center my-15">
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div>
-              <h1 className="text-4xl font-semibold">Create account</h1>
-              <p className="mt-2">
-                Already have an account?{" "}
-                {
-                  <NavLink
-                    className="text-beryl hover:text-emerald-300 transition"
-                    to="/login"
-                  >
-                    Login
-                  </NavLink>
-                }
-              </p>
-            </div>
-
-            <div className="flex flex-col mb-4">
-              <label className="mt-6 mb-2">Name</label>
-              <input
-                type="text"
-                name="firstName"
-                {...register("firstName", { required: true })}
-                placeholder="Enter your name"
-                className="w-150 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
-              ></input>
-            </div>
-
-            <div className="flex flex-col mb-4">
-              <label className="mt-6 mb-2">Surname</label>
-              <input
-                type="text"
-                name="lastName"
-                {...register("lastName", { required: true })}
-                placeholder="Enter your surname"
-                className="w-150 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
-              ></input>
-            </div>
-
-            <div className="flex flex-col mb-4">
-              <label className="mt-3 mb-2">Email</label>
-              <input
-                type="text"
-                name="email"
-                {...register("email", { required: true })}
-                placeholder="Enter your email"
-                className="w-150 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
-              ></input>
-            </div>
-
-            <div className="flex flex-col mb-4">
-              <label className="mt-3 mb-2">Password</label>
-              <input
-                type="password"
-                name="password"
-                {...register("password", {
-                  required: true,
-                  minLength: {
-                    value: 8,
-                    message: "password must contain at least 8 characters",
-                  },
-                  pattern: {
-                    value: /^[A-Z]/,
-                    message: "Password must start with an uppercase character",
-                  },
-                })}
-                placeholder="Enter password"
-                className="w-150 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
-              ></input>
-              {errors.password && (
-                <p className="text-red-500 text-sm">
-                  {errors.password.message}
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-col mb-4">
-              <label className="mt-3 mb-2">Confirm password</label>
-              <input
-                type="password"
-                name="confirmPassword"
-                {...register("confirmPassword", {
-                  required: true,
-                  validate: (value) =>
-                    value === getValues("password") || "Passwords do not match",
-                })}
-                placeholder="Confirm password"
-                className="w-150 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
-              ></input>
-
-              {errors.confirmPassword && (
-                <p className="text-red-500 text-sm">
-                  {errors.confirmPassword.message}
-                </p>
-              )}
-            </div>
-            <button
-              className="w-150 h-11 mt-3 bg-black rounded-4xl  text-white hover:bg-beryl transition cursor-pointer"
-              type="submit"
-            >
-              Sign up
-            </button>
-            <p className="flex justify-center mt-6">
-              Already have an account?
-              {
-                <NavLink
-                  className="px-1 text-beryl hover:text-emerald-300 transition"
-                  to="/login"
-                >
-                  Sign in
-                </NavLink>
-              }
-            </p>
-          </form>
+    <div
+      className="flex-1 w-full flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12 bg-no-repeat bg-right bg-contain text-black"
+      style={{
+        backgroundImage: "url('/backgroundEllipse.png')",
+      }}
+    >
+      <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-xl">
+        <div>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold">
+            Create account
+          </h1>
+          <p className="mt-2">
+            Already have an account?{" "}
+            {
+              <NavLink
+                className="text-beryl hover:text-emerald-300 transition"
+                to="/login"
+              >
+                Login
+              </NavLink>
+            }
+          </p>
         </div>
-      </div>
+
+        <div className="flex flex-col mb-4">
+          <label className="mt-6 mb-2">Name</label>
+          <input
+            type="text"
+            name="firstName"
+            {...register("firstName", { required: true })}
+            placeholder="Enter your name"
+            className="w-full bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
+          ></input>
+        </div>
+
+        <div className="flex flex-col mb-4">
+          <label className="mt-6 mb-2">Surname</label>
+          <input
+            type="text"
+            name="lastName"
+            {...register("lastName", { required: true })}
+            placeholder="Enter your surname"
+            className="w-full bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
+          ></input>
+        </div>
+
+        <div className="flex flex-col mb-4">
+          <label className="mt-3 mb-2">Email</label>
+          <input
+            type="email"
+            name="email"
+            {...register("email", { required: true })}
+            placeholder="Enter your email"
+            className="w-full bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
+          ></input>
+        </div>
+
+        <div className="flex flex-col mb-4">
+          <label className="mt-3 mb-2">Password</label>
+          <input
+            type="password"
+            name="password"
+            {...register("password", {
+              required: true,
+              minLength: {
+                value: 8,
+                message: "password must contain at least 8 characters",
+              },
+              pattern: {
+                value: /^[A-Z]/,
+                message: "Password must start with an uppercase character",
+              },
+            })}
+            placeholder="Enter password"
+            className="w-full bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
+          ></input>
+          {errors.password && (
+            <p className="text-red-500 text-sm">{errors.password.message}</p>
+          )}
+        </div>
+
+        <div className="flex flex-col mb-4">
+          <label className="mt-3 mb-2">Confirm password</label>
+          <input
+            type="password"
+            name="confirmPassword"
+            {...register("confirmPassword", {
+              required: true,
+              validate: (value) =>
+                value === getValues("password") || "Passwords do not match",
+            })}
+            placeholder="Confirm password"
+            className="w-full bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black"
+          ></input>
+
+          {errors.confirmPassword && (
+            <p className="text-red-500 text-sm">
+              {errors.confirmPassword.message}
+            </p>
+          )}
+        </div>
+        <button
+          className="w-full h-11 mt-3 bg-black rounded-4xl  text-white hover:bg-beryl transition cursor-pointer"
+          type="submit"
+        >
+          Sign up
+        </button>
+        <p className="flex flex-wrap text-center gap-x-1 justify-center mt-6">
+          Already have an account?
+          {
+            <NavLink
+              className="px-1 text-beryl hover:text-emerald-300 transition"
+              to="/login"
+            >
+              Sign in
+            </NavLink>
+          }
+        </p>
+      </form>
     </div>
   );
 }

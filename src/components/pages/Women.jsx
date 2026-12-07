@@ -24,7 +24,7 @@ export default function Women() {
 
   //const exploreButton = <button>EXPLORE MORE &rarr;</button>;
   return (
-    <main>
+    <div>
       <BannerMainWomen />
       <InfiniteMarquee />
 
@@ -70,6 +70,6 @@ export default function Women() {
 
       {/* <ProductList theme="default" products={products}></ProductList> */}
       <MiuMiuCollection />
-    </main>
+    </div>
   );
 }

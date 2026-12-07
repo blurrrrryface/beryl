@@ -18,8 +18,8 @@ export default function CartSummary() {
   const [isConfirmed, setisConfirmed] = useState(false);
 
   return (
-    <article className="w-200 border border-gray-300 py-2 px-6 text-black ">
-      <h1 className="font-bold mt-1">OrderSummary</h1>
+    <article className="w-full lg:w-96 shrink-0 md:border md:border-gray-300 p-5 sm:p-6 lg:sticky lg:top-6 text-black ">
+      <h1 className="font-bold mt-1">Order Summary</h1>
       <div className="w-full flex flex-col items-center mb-4 mt-2">
         <hr className="border-gray-300 w-full px-6" />
       </div>
@@ -30,7 +30,7 @@ export default function CartSummary() {
           const res = applyPromoCode(discountVoucher);
           setPromoMessage(res.message);
         }}
-        className="group relative flex items-center justify-between gap-4"
+        className="group relative flex items-center justify-between gap-2 sm:gap-3 lg:gap-4"
       >
         <input
           className="border  
@@ -38,8 +38,10 @@ export default function CartSummary() {
                     focus:border-black 
                     rounded-3xl 
                     w-full
-                    py-1.5 
-                    px-6 
+                    min-w-0
+                    flex-1
+                    py-2 
+                    px-4 
                     leading-none 
                     text-black 
                     text-[14px] 
@@ -55,31 +57,38 @@ export default function CartSummary() {
           placeholder="Discount voucher"
         />
         <button
-          className="w-32 bg-black text-white hover:bg-beryl transition rounded-3xl py-1 cursor-pointer"
+          className="w-32 bg-black text-white hover:bg-beryl transition rounded-3xl shrink-0 px-5 py-1.5 cursor-pointer"
           type="submit"
         >
           Apply
         </button>
       </form>
       {promoMessage && <p className="mt-2">{promoMessage}</p>}
-      <div className="flex justify-between gap-6 my-10">
-        <ul className="flex flex-col gap-6">
-          <li>Sub Total</li>
-          <li>Sales Tax</li>
-          <li>Delivery</li>
-          <li className="text-[20px] font-bold">Total</li>
-        </ul>
-        <ul className="font-semibold text-right flex flex-col gap-6">
-          <li>{subTotal.toFixed(2)} USD</li>
-          <li>{salesTax.toFixed(2)} USD</li>
+
+      <ul className="flex flex-col w-full my-10 lg:my-8 gap-6">
+        <li className="flex justify-between items-center">
+          Sub Total
+          <span>{subTotal.toFixed(2)} USD</span>
+        </li>
+
+        <li className="flex justify-between items-center">
+          Sales Tax
+          <span>{salesTax.toFixed(2)} USD</span>
+        </li>
+
+        <li className="flex justify-between items-center">
+          Delivery
           {deliveryFee === 0 && items.length !== 0 ? (
-            <li>Free</li>
+            <span>Free</span>
           ) : (
-            <li>{deliveryFee.toFixed(2)} USD</li>
+            <span>{deliveryFee.toFixed(2)} USD</span>
           )}
-          <li className="text-[20px] font-bold">{total.toFixed(2)} USD</li>
-        </ul>
-      </div>
+        </li>
+        <li className="text-[20px] font-bold flex justify-between items-center">
+          Total
+          <span className="text-[20px] font-bold">{total.toFixed(2)} USD</span>
+        </li>
+      </ul>
 
       <div className="flex items-center gap-2">
         <BsShieldCheck className="text-2xl" />
@@ -94,7 +103,7 @@ export default function CartSummary() {
       </div>
 
       <button
-        className="w-full bg-black text-white hover:bg-beryl transition rounded-3xl py-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+        className="w-full bg-black text-white enabled:hover:bg-beryl transition rounded-3xl py-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         type="button"
         onClick={() => {
           clearCart();
