@@ -30,7 +30,7 @@ export default function CartList() {
               <div className="bg-gray-200 border border-dashed rounded-xl px-6 focus:border" />
             )}
           </div>
-          <div className="flex-1 min-w-0 flex flex-col justify-between gap-3 md:contents">
+          <div className="flex-1 min-w-0 flex flex-col justify-between gap-2 md:contents">
             <div className=" align-left flex-col items-left">
               <h3 className="text-[20px] font-semibold mb-4">{item.name}</h3>
               <p className="my-1">Color: {item.color}</p>
@@ -55,7 +55,7 @@ export default function CartList() {
             <div className="flex items-center justify-between gap-2 md:contents">
               <div className="md:justify-self-center">
                 <div className="align-center text-center">
-                  <div className="inline-flex items-center justify-between w-28 h-9 px-3 border border-black rounded-full select-none">
+                  <div className="inline-flex items-center justify-between w-24 sm:w-28 h-8 sm:h-9 px-3 border border-black rounded-full select-none">
                     <button
                       type="button"
                       disabled={item.quantity <= 1}
@@ -84,13 +84,13 @@ export default function CartList() {
                 </div>
               </div>
 
-              <div className="font-semibold md:text-center">
+              <div className="font-semibold md:text-center tabular-nums">
                 <div className="align-center items-center text-center">
                   ${item.unitPrice * item.quantity}
                 </div>
               </div>
               <div className="md:justify-self-center">
-                <div className="py-3 px-4 align-center items-center text-center">
+                <div className="align-center items-center text-center">
                   <button
                     onClick={() => removeFromCart(item.cartKey)}
                     className="py-2 px-4 rounded-4xl hover:text-beryl transition cursor-pointer"
