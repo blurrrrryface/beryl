@@ -22,7 +22,7 @@ const router = createBrowserRouter([
       },
       {
         path: "women",
-        element: <NewSales key="womenMain" title="WOMEN" search="women" />,
+        element: <NewSales key="womenMain" title="WOMEN" category="women" />,
       },
       {
         path: "login",
@@ -43,11 +43,11 @@ const router = createBrowserRouter([
       },
       {
         path: "men",
-        element: <NewSales key="men" title="MEN" search="men" />,
+        element: <NewSales key="men" title="MEN" category="men" />,
       },
       {
         path: "kids",
-        element: <NewSales key="kids" title="KIDS" search="kids" />,
+        element: <NewSales key="kids" title="KIDS" category="kids" />,
       },
       {
         path: "newSales",
@@ -55,11 +55,11 @@ const router = createBrowserRouter([
       },
       {
         path: "shoes",
-        element: <NewSales key="shoes" title="SHOES" search="shoes" />,
+        element: <NewSales key="shoes" title="SHOES" category="shoes" />,
       },
       {
         path: "jewelry",
-        element: <NewSales key="jewelry" title="JEWELRY" search="jewelry" />,
+        element: <NewSales key="jewelry" title="JEWELRY" category="jewelry" />,
       },
       {
         path: "all",
@@ -71,7 +71,7 @@ const router = createBrowserRouter([
           <NewSales
             key="accessories"
             title="ACCESSORIES"
-            search="accessories"
+            category="accessories"
           />
         ),
       },

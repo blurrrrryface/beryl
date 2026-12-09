@@ -2,18 +2,24 @@ import ProductList from "../features/productPage/ProductList";
 import { getItemCards } from "../../api/catalog";
 import { useState } from "react";
 
-export default function NewSales({ title, search = "", isSale }) {
+export default function NewSales({ title, category = "", isSale }) {
   const [sort, setSort] = useState("");
   const [color, setColor] = useState("");
   const [limit, setLimit] = useState(12);
 
   const { items: products, total } = getItemCards({
-    search: search,
+    category: category,
     isSale: isSale,
     sort,
     color,
     limit,
   });
+
+  const handleReset = () => {
+    setSort("");
+    setColor("");
+    setLimit(12);
+  };
 
   return (
     <div className="w-full">
@@ -22,7 +28,7 @@ export default function NewSales({ title, search = "", isSale }) {
           {title}
         </h1>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-between gap-3 sm:gap-6 items-center">
+          <div className="grid grid-cols-[1fr_1fr_auto] sm:flex sm:flex-wrap justify-between gap-3 sm:gap-6 items-center">
             <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
               <span>Sort by:</span>
               <select
@@ -54,6 +60,14 @@ export default function NewSales({ title, search = "", isSale }) {
                 <option value="white">White</option>
               </select>
             </label>
+            <button
+              type="button"
+              onClick={() => handleReset()}
+              disabled={!sort && !color}
+              className="bg-white border rounded-4xl border-black px-3 sm:px-4 py-2 outline-none enabled:hover:bg-beryl enabled:hover:text-white enabled:hover:border-beryl transition w-full sm:w-auto self-end sm:self-auto cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Reset
+            </button>
           </div>
 
           <p>
@@ -62,19 +76,26 @@ export default function NewSales({ title, search = "", isSale }) {
           </p>
         </div>
       </div>
+      {products.length === 0 ? (
+        <p className="text-2xl sm:text-3xl lg:text-[40px] font-semibold flex justify-center mt-20">
+          No products found
+        </p>
+      ) : (
+        <ProductList products={products}></ProductList>
+      )}
 
-      <ProductList products={products}></ProductList>
-
-      <div className="w-full flex justify-center px-4 mt-8 mb-14 lg:mt-18 lg:mb-32">
-        <button
-          className="h-11 w-full max-w-sm bg-black rounded-4xl disabled:opacity-50 disabled:cursor-not-allowed text-white enabled:hover:bg-beryl transition cursor-pointer"
-          type="button"
-          onClick={() => setLimit((prev) => prev + 12)}
-          disabled={products.length >= total}
-        >
-          Show more
-        </button>
-      </div>
+      {products.length < total && (
+        <div className="w-full flex justify-center px-4 mt-8 mb-14 lg:mt-18 lg:mb-32">
+          <button
+            className="h-11 w-full max-w-sm bg-black rounded-4xl disabled:opacity-50 disabled:cursor-not-allowed text-white enabled:hover:bg-beryl transition cursor-pointer"
+            type="button"
+            onClick={() => setLimit((prev) => prev + 12)}
+            disabled={products.length >= total}
+          >
+            Show more
+          </button>
+        </div>
+      )}
     </div>
   );
 }
