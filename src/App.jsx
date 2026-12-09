@@ -10,6 +10,7 @@ import AdminPage from "./components/admin/AdminPage";
 import Layout from "./components/features/home/Layout";
 import AdminLayout from "./components/admin/AdminLayout";
 import NewSales from "./components/pages/NewSales";
+import NotFound from "./components/pages/NotFound";
 
 const router = createBrowserRouter([
   {
@@ -86,6 +87,10 @@ const router = createBrowserRouter([
         element: <AdminPage />,
       },
     ],
+  },
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);
 
