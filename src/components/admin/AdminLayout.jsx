@@ -9,7 +9,7 @@ export default function AdminLayout() {
         <Link className="flex text-[40px] mt-0 font-semibold " to="./">
           <div className="flex items-center">
             <img
-              src="public/beryl.png"
+              src="/beryl.png"
               className="object-cover h-14 w-10"
               alt="beryl"
             />
