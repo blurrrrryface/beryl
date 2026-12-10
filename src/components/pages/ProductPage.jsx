@@ -2,25 +2,26 @@ import { BsHeart, BsChevronRight } from "react-icons/bs";
 import ProductList from "../features/productPage/ProductList";
 import DrawDetailsPage from "../features/productPage/DrawDetailsPage";
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { getFinalPrice, getItem } from "../../api/catalog";
 import { useCart } from "../../context/CartContext";
 
 export default function ProductPage() {
   const { productId, variantId } = useParams();
+
+  return (
+    <ProductPageContent
+      key={`${productId}-${variantId}`}
+      productId={productId}
+      variantId={variantId}
+    />
+  );
+}
+
+function ProductPageContent({ productId, variantId }) {
   const [activeImage, setActiveImage] = useState(0);
   const { addToCart } = useCart();
   const [limit, setLimit] = useState(4);
-  useEffect(() => {
-    setActiveImage(0);
-    const firstSize =
-      Object.keys(
-        getItem(productId, variantId)?.main_item?.size_to_quantity ?? {},
-      )[0] ?? "";
-    setSize(firstSize);
-    setLimit(4);
-  }, [productId, variantId]);
-
   const product = getItem(productId, variantId);
   const availableSizes = Object.keys(
     product?.main_item?.size_to_quantity ?? {},

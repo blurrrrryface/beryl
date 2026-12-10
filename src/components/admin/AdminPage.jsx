@@ -20,9 +20,6 @@ function fileToDataURL(file) {
 
 export default function AdminPage() {
   const [variantsArray, setVariantsArray] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [successMessage, setSuccessMessage] = useState(null);
   const [items, setItems] = useState(() => loadProducts());
 
   //add variant

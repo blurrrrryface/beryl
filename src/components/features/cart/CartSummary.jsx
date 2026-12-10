@@ -5,7 +5,6 @@ import { useState } from "react";
 export default function CartSummary() {
   const {
     subTotal,
-    promoCode,
     salesTax,
     deliveryFee,
     total,

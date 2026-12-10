@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Footer from "../Footer";
 import AdminPage from "./AdminPage";
 export default function AdminLayout() {

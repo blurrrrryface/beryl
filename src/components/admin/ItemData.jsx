@@ -66,7 +66,7 @@ export default function ItemData({ onSaveVariant }) {
     }, {});
 
     const payload = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       productName: data.productName,
       category: data.category,
       brand: data.brand,
