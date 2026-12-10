@@ -155,7 +155,7 @@ export default function ProductPage() {
             </div>
             <hr className="border-t border-gray-300 my-6" />
             <div className="flex flex-col gap-4">
-              <DrawDetailsPage />
+              <DrawDetailsPage product={main_item} />
             </div>
           </div>
         </div>
