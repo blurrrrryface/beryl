@@ -5,15 +5,8 @@ import { useForm } from "react-hook-form";
 
 export default function Login() {
   const navigate = useNavigate();
-  const [error, setError] = useState(null);
-  const {
-    register,
-    handleSubmit,
-    control,
-    reset,
-    getValues,
-    formState: { errors },
-  } = useForm({
+  const [showPassword, setShowPassword] = useState(false);
+  const { register, handleSubmit } = useForm({
     defaultValues: {
       email: "",
       password: "",
@@ -63,13 +56,23 @@ export default function Login() {
 
         <div className="flex flex-col mb-4">
           <label className="mt-3 mb-2">Password</label>
-          <input
-            type="password"
-            name="password"
-            {...register("password", { required: true })}
-            placeholder="Enter password"
-            className="w-full bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition"
-          ></input>
+          <div className="relative">
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              {...register("password", { required: true })}
+              placeholder="Enter password"
+              className="w-full bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 pl-4 pr-12 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition"
+            ></input>
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide Password" : "Show Password"}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-beryl transition cursor-pointer"
+            >
+              {showPassword ? <BsEyeFill /> : <BsEye />}
+            </button>
+          </div>
         </div>
 
         <button
