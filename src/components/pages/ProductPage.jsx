@@ -3,7 +3,7 @@ import ProductList from "../features/productPage/ProductList";
 import DrawDetailsPage from "../features/productPage/DrawDetailsPage";
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getItem } from "../../api/catalog";
+import { getFinalPrice, getItem } from "../../api/catalog";
 import { useCart } from "../../context/CartContext";
 
 export default function ProductPage() {
@@ -37,15 +37,7 @@ export default function ProductPage() {
 
   const { main_item, variant_of_items = [], same_item = [] } = product;
   const images = main_item.img_names ?? [];
-
-  const sameItems = Object.values(product.same_item).map((item) => ({
-    product_id: item.product_id,
-    variant_id: item.variant_id,
-    name: item.name,
-    brand: item.brand,
-    img_name: item.img_name,
-    base_price: item.old_price,
-  }));
+  const { hasDiscount, finalPrice, oldPrice } = getFinalPrice(main_item);
 
   const nextImageIndex =
     images.length > 0 ? (activeImage + 1) % images.length : 0;
@@ -137,9 +129,19 @@ export default function ProductPage() {
               </p>
             ) : null}
 
-            <h1 className="mt-4 mb-2 text-2xl font-semibold">
-              ${main_item.base_price}
-            </h1>
+            {hasDiscount ? (
+              <h1 className="mt-4 mb-2 text-2xl font-semibold text-red-800">
+                ${finalPrice}
+                <span className="text-gray-400 line-through ml-2 font-normal">
+                  ${oldPrice}
+                </span>
+              </h1>
+            ) : (
+              <h1 className="mt-4 mb-2 text-2xl font-semibold">
+                ${finalPrice}
+              </h1>
+            )}
+
             <div className="flex items-center gap-2">
               <button
                 className="h-11 bg-black rounded-4xl w-full text-white hover:bg-beryl transition cursor-pointer"
@@ -161,13 +163,13 @@ export default function ProductPage() {
         <h1 className="mt-10">YOU MAY ALSO LIKE</h1>
         <hr className="border-t border-gray-300 my-4" />
       </div>
-      <ProductList products={sameItems.slice(0, limit)} />
+      <ProductList products={same_item.slice(0, limit)} />
       <div className="flex justify-center px-4 mb-10">
         <button
           className="h-11 w-full max-w-sm bg-black rounded-4xl disabled:opacity-50 disabled:cursor-not-allowed text-white enabled:hover:bg-beryl transition cursor-pointer"
           type="button"
           onClick={() => setLimit((prev) => prev + 12)}
-          disabled={limit >= sameItems.length}
+          disabled={limit >= same_item.length}
         >
           View more
         </button>

@@ -1,16 +1,17 @@
 import { BsBag } from "react-icons/bs";
 import { Link } from "react-router-dom";
 import { useCart } from "../../../context/CartContext";
+import { getFinalPrice } from "../../../api/catalog";
 
 export default function ProductCard({ product = [], theme = "default" }) {
   const { addToCart } = useCart();
+  const { finalPrice, oldPrice, hasDiscount } = getFinalPrice(product);
   const isMiuMiu = theme === "miumiu";
   const shadowClass = isMiuMiu
     ? "hover:shadow-[0_0_30px_0px_rgba(194,91,113,0.9)]"
     : "hover:shadow-[0_0_30px_0px_rgba(47,177,141,0.9)]";
 
   const iconHoverClass = isMiuMiu ? "hover:text-[#C25B71]" : "hover:text-beryl";
-
   return (
     <Link
       to={`/product/${product.product_id}/${product.variant_id}`}
@@ -34,11 +35,20 @@ export default function ProductCard({ product = [], theme = "default" }) {
         </h2>
         <hr className="border-t border-gray-300 my-2.5 lg:my-4 mx-3 lg:mx-6 mt-auto" />
         <div className="flex justify-between items-center mx-3 lg:mx-6 text-base lg:text-[20px]">
-          <p>
-            {" "}
-            <span>$</span>
-            {product.base_price}
-          </p>
+          {hasDiscount ? (
+            <p className="text-red-800 font-semibold">
+              ${finalPrice}
+              <span className="text-gray-400 line-through ml-2 font-normal">
+                ${oldPrice}
+              </span>
+            </p>
+          ) : (
+            <p>
+              <span>$</span>
+              {finalPrice}
+            </p>
+          )}
+
           <BsBag
             className={`cursor-pointer ${iconHoverClass} transition`}
             onClick={(e) => {
