@@ -1,9 +1,24 @@
+import { Link } from "react-router-dom";
 import { useCart } from "../../../context/CartContext";
 import { BsTrash } from "react-icons/bs";
 
 export default function CartList() {
   const { items, removeFromCart, updateQuantity, updateSize } = useCart();
-
+  if (items.length === 0)
+    return (
+      <div className="w-full lg:flex-1 min-w-0 py-16 px-6 flex flex-col items-center justify-center text-center gap-8">
+        <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-semibold flex justify-center mt-10 md:mt-20">
+          Your cart is empty
+        </h2>
+        <Link
+          to="/all"
+          className="inline-flex items-center justify-center h-11 px-8 bg-black
+      text-white rounded-4xl hover:bg-beryl transition"
+        >
+          Show all items
+        </Link>
+      </div>
+    );
   return (
     <div className="w-full lg:flex-1 min-w-0 md:border md:border-gray-300">
       <div className="hidden md:grid md:grid-cols-[120px_1fr_120px_90px_48px] gap-4 py-3 px-4 border-b border-gray-300">
