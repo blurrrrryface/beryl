@@ -1,14 +1,17 @@
 import ProductList from "../features/productPage/ProductList";
 import { getItemCards } from "../../api/catalog";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 export default function NewSales({ title, category = "", isSale }) {
   const [sort, setSort] = useState("");
   const [color, setColor] = useState("");
   const [limit, setLimit] = useState(12);
-
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
   const { items: products, total } = getItemCards({
     category: category,
+    search,
     isSale: isSale,
     sort,
     color,
@@ -19,14 +22,22 @@ export default function NewSales({ title, category = "", isSale }) {
     setSort("");
     setColor("");
     setLimit(12);
+    setSearchParams({});
   };
 
   return (
     <div className="w-full">
       <div className="px-4 md:px-6 pt-6 lg:pt-8 lg:px-9">
-        <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-semibold mb-4">
-          {title}
-        </h1>
+        {search ? (
+          <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-semibold mb-4">
+            SEARCH: {search}
+          </h1>
+        ) : (
+          <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-semibold mb-4">
+            {title}
+          </h1>
+        )}
+
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="grid grid-cols-[1fr_1fr_auto] sm:flex sm:flex-wrap justify-between gap-3 sm:gap-6 items-center">
             <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
@@ -63,7 +74,7 @@ export default function NewSales({ title, category = "", isSale }) {
             <button
               type="button"
               onClick={() => handleReset()}
-              disabled={!sort && !color}
+              disabled={!sort && !color && !search}
               className="bg-white border rounded-4xl border-black font-semibold px-3 sm:px-4 py-2 outline-none enabled:hover:bg-beryl enabled:hover:text-white enabled:hover:border-beryl transition w-full sm:w-auto self-end sm:self-auto cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Reset
