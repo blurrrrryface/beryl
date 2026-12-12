@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function SportswearBanner() {
   return (
     <section className="relative w-full min-h-[70vh] overflow-hidden flex items-center lg:h-screen">
@@ -15,9 +17,12 @@ export default function SportswearBanner() {
           Elevate your movement and mindset. Explore a collection crafted to
           move with you, from workouts to wind-downs.
         </p>
-        <button className="w-full sm:w-80 lg:w-125 h-14 lg:h-22 border font-semibold text-white mt-8 lg:mt-20 text-lg lg:text-2xl hover:bg-white hover:text-[#AA9BBF] transition cursor-pointer">
+        <Link
+          to="/newSales"
+          className=" flex justify-center items-center w-full sm:w-80 lg:w-125 h-14 lg:h-22 border font-semibold text-white mt-8 lg:mt-20 text-lg lg:text-2xl hover:bg-white hover:text-[#AA9BBF] transition cursor-pointer"
+        >
           VIEW MORE
-        </button>
+        </Link>
       </div>
     </section>
   );

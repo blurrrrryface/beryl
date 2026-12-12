@@ -1,5 +1,6 @@
 import ProductList from "../productPage/ProductList";
 import { getItemCards } from "../../../api/catalog";
+import { Link } from "react-router-dom";
 
 export default function MiuMiuCollection() {
   const { items: miumiuProducts } = getItemCards({
@@ -21,9 +22,12 @@ export default function MiuMiuCollection() {
             NEW COLLECTION
           </p>
 
-          <button className="text-[#FFC8D0] bg-[#203340] w-full lg:w-125 h-14 lg:h-22 text-xl lg:text-3xl font-semibold hover:text-[#203340] hover:bg-[#FFC8D0] transition cursor-pointer">
+          <Link
+            to="/newSales"
+            className="flex justify-center items-center text-[#FFC8D0] bg-[#203340] w-full lg:w-125 h-14 lg:h-22 text-xl lg:text-3xl font-semibold hover:text-[#203340] hover:bg-[#FFC8D0] transition cursor-pointer"
+          >
             VIEW MORE
-          </button>
+          </Link>
         </div>
         <ProductList theme="miumiu" products={miumiuProducts}></ProductList>
       </div>
