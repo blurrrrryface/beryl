@@ -262,7 +262,7 @@ export default function ItemData({ onSaveVariant }) {
       </div>
       <div className="w-full my-6 flex justify-center">
         <button
-          className="h-11 w-100 bg-black rounded-4xl text-white hover:bg-beryl transition cursor-pointer"
+          className="h-11 w-100 border border-black rounded-4xl text-black font-semibold hover:bg-beryl hover:border-beryl hover:text-white transition cursor-pointer"
           type="submit"
         >
           Save Variant

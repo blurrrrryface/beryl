@@ -64,7 +64,7 @@ export default function NewSales({ title, category = "", isSale }) {
               type="button"
               onClick={() => handleReset()}
               disabled={!sort && !color}
-              className="bg-white border rounded-4xl border-black px-3 sm:px-4 py-2 outline-none enabled:hover:bg-beryl enabled:hover:text-white enabled:hover:border-beryl transition w-full sm:w-auto self-end sm:self-auto cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-white border rounded-4xl border-black font-semibold px-3 sm:px-4 py-2 outline-none enabled:hover:bg-beryl enabled:hover:text-white enabled:hover:border-beryl transition w-full sm:w-auto self-end sm:self-auto cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Reset
             </button>

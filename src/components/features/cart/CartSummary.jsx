@@ -56,7 +56,7 @@ export default function CartSummary() {
           placeholder="Discount voucher"
         />
         <button
-          className="w-32 bg-black text-white hover:bg-beryl transition rounded-3xl shrink-0 px-5 py-1.5 cursor-pointer"
+          className="w-32 border text-black font-semibold hover:bg-beryl hover:border-beryl hover:text-white transition rounded-3xl shrink-0 px-5 py-1.5 cursor-pointer"
           type="submit"
         >
           Apply
