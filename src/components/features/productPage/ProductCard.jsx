@@ -1,9 +1,11 @@
-import { BsBag } from "react-icons/bs";
+import { BsBag, BsCheckLg } from "react-icons/bs";
 import { Link } from "react-router-dom";
 import { useCart } from "../../../context/CartContext";
 import { getFinalPrice } from "../../../api/catalog";
+import { useState } from "react";
 
 export default function ProductCard({ product = [], theme = "default" }) {
+  const [added, setAdded] = useState(false);
   const { addToCart } = useCart();
   const { finalPrice, oldPrice, hasDiscount } = getFinalPrice(product);
   const isMiuMiu = theme === "miumiu";
@@ -49,19 +51,28 @@ export default function ProductCard({ product = [], theme = "default" }) {
             </p>
           )}
 
-          <BsBag
-            className={`cursor-pointer ${iconHoverClass} transition`}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              const firstAvailableSize = Object.entries(
-                product.size_to_quantity ?? {},
-              ).find(([, quantity]) => quantity > 0)?.[0];
-              if (firstAvailableSize) {
-                addToCart(product, firstAvailableSize);
-              }
-            }}
-          />
+          {added ? (
+            <BsCheckLg className={isMiuMiu ? "text-[#C25B71]" : "text-beryl"} />
+          ) : (
+            <BsBag
+              className={`cursor-pointer ${iconHoverClass} transition`}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const firstAvailableSize = Object.entries(
+                  product.size_to_quantity ?? {},
+                ).find(([, quantity]) => quantity > 0)?.[0];
+                if (!firstAvailableSize) return;
+
+                const res = addToCart(product, firstAvailableSize);
+                if (res?.ok) {
+                  setAdded(true);
+                  setTimeout(() => setAdded(false), 600);
+                }
+              }}
+            />
+          )}
         </div>
       </article>
     </Link>

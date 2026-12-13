@@ -27,6 +27,7 @@ function ProductPageContent({ productId, variantId }) {
     product?.main_item?.size_to_quantity ?? {},
   );
   const [size, setSize] = useState(availableSizes[0] ?? "");
+  const [added, setAdded] = useState(false);
 
   if (!product || !product.main_item) {
     return (
@@ -145,10 +146,21 @@ function ProductPageContent({ productId, variantId }) {
 
             <div className="flex items-center gap-2">
               <button
-                className="h-11 bg-black rounded-4xl w-full text-white hover:bg-beryl transition cursor-pointer"
-                onClick={() => addToCart(main_item, size)}
+                className="h-11 bg-black rounded-4xl w-full text-white enabled:hover:bg-beryl disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer"
+                onClick={() => {
+                  const res = addToCart(main_item, size);
+                  if (res.ok) {
+                    setAdded(true);
+                    setTimeout(() => setAdded(false), 1500);
+                  }
+                }}
+                disabled={currentStock <= 0}
               >
-                Add to cart
+                {currentStock <= 0
+                  ? "Out of stock"
+                  : added
+                    ? "Added to cart"
+                    : "Add to cart"}
               </button>
               <button className="bg-white p-3.5 border  border-gray-300 rounded-4xl hover:bg-beryl hover:border-white cursor-no-drop">
                 <BsHeart className="text-gray-300" />
