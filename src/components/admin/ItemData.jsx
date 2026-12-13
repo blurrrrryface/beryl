@@ -1,6 +1,6 @@
 import { useDropzone } from "react-dropzone";
 import { useForm, useFieldArray } from "react-hook-form";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { BsImage } from "react-icons/bs";
 import { BsTrash } from "react-icons/bs";
 
@@ -42,10 +42,6 @@ export default function ItemData({ onSaveVariant }) {
       setImages((prev) => [...prev, ...updatedFiles]);
     },
   });
-
-  useEffect(() => {
-    return () => images.forEach((file) => URL.revokeObjectURL(file.preview));
-  }, [images]);
 
   const files = images.map((file, idx) => (
     <div

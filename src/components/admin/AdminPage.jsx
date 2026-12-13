@@ -30,6 +30,10 @@ export default function AdminPage() {
 
   //delete variant
   const handleDeleteVariant = (indexToDelete) => {
+    const target = variantsArray[indexToDelete];
+    target?.images?.forEach((file) => {
+      if (file?.preview) URL.revokeObjectURL(file.preview);
+    });
     setVariantsArray((prev) =>
       prev.filter((_, index) => index !== indexToDelete),
     );
@@ -53,6 +57,12 @@ export default function AdminPage() {
       );
       createProduct(preparedVariants);
       setItems(loadProducts());
+
+      variantsArray.forEach((variant) => {
+        variant.images?.forEach((file) => {
+          if (file?.preview) URL.revokeObjectURL(file.preview);
+        });
+      });
       setVariantsArray([]);
     } catch (error) {
       console.error("failed to save item" + error);

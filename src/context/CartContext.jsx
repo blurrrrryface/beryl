@@ -197,6 +197,7 @@ export function CartProvider({ children }) {
     removeFromCart,
     clearCart,
     applyPromoCode,
+    discountAmount,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

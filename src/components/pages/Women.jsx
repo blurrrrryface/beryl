@@ -37,7 +37,11 @@ export default function Women() {
           linkTo="newSales"
         >
           {newTrendsItems.slice(0, 2).map((item) => (
-            <img key={item} src={item.img_name} alt="New trends" />
+            <img
+              key={`${item.product_id}-${item.variant_id}`}
+              src={item.img_name}
+              alt="New trends"
+            />
           ))}
         </LinkTile>
       </ProductList>
@@ -54,7 +58,11 @@ export default function Women() {
 
         <LinkTile title="SHOW ALL MEN CLOTHES" linkText="SHOP NOW" linkTo="men">
           {menWearFirstTwo.slice(0, 2).map((item) => (
-            <img key={item} src={item.img_name} alt="Men clothes" />
+            <img
+              key={`${item.product_id}-${item.variant_id}`}
+              src={item.img_name}
+              alt="Men clothes"
+            />
           ))}
         </LinkTile>
 
