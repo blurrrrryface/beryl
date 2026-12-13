@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 
 export default function MiuMiuCollection() {
   const { items: miumiuProducts } = getItemCards({
-    brand: "MiuMIu",
-    limit: 3,
+    search: "Miu Miu",
+    limit: 4,
   });
 
   return (

@@ -67,7 +67,9 @@ export default function AdminPage() {
   const normalizedSearch = search.trim().toLowerCase();
   const filteredItems = items.filter((item) => {
     if (!normalizedSearch) return true;
-    return `${item.name}${item.brand}`.toLowerCase().includes(normalizedSearch);
+    return `${item.name} ${item.brand}`
+      .toLowerCase()
+      .includes(normalizedSearch);
   });
 
   return (
