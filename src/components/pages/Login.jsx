@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 export default function Login() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
   const { register, handleSubmit } = useForm({
     defaultValues: {
       email: "",
@@ -14,8 +15,8 @@ export default function Login() {
   });
 
   const onSubmit = () => {
-    alert("Login successful!");
-    navigate("/");
+    setSuccessMessage("Signed in. Redirecting...");
+    setTimeout(() => navigate("/"), 1200);
   };
 
   return (
@@ -76,11 +77,17 @@ export default function Login() {
         </div>
 
         <button
-          className="w-full h-11 mt-3 bg-black rounded-4xl  text-white hover:bg-beryl transition cursor-pointer"
+          className="w-full h-11 mt-3 disabled:opacity-50 disabled:cursor-not-allowed bg-black rounded-4xl  text-white enabled:hover:bg-beryl transition cursor-pointer"
           type="submit"
+          disabled={Boolean(successMessage)}
         >
           Login
         </button>
+        {successMessage && (
+          <p className="text-beryl text-center font-medium mt-3">
+            {successMessage}
+          </p>
+        )}
         <p className="flex flex-wrap text-center gap-x-1 justify-center mt-6">
           Forgot your password?
           {
