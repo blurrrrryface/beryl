@@ -323,15 +323,6 @@ export default function Header() {
             CLOTHING
           </Link>
         </nav>
-
-        <hr className="border-gray-200 border" />
-        <Link
-          onClick={() => setIsOpen(false)}
-          className="text-black hover:text-beryl transition px-5 py-4 block"
-          to="/admin"
-        >
-          ADMIN
-        </Link>
       </aside>
     </header>
   );
