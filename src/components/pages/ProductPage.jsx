@@ -66,7 +66,7 @@ function ProductPageContent({ productId, variantId }) {
             </div>
 
             {/*mapping thumbnails*/}
-            <div className="flex justify-start sm:justify-center gap-4 h-full mt-6 overflow-x-auto pb-2">
+            <div className="flex justify-start sm:justify-center gap-4 h-full pt-6 overflow-x-auto pb-6">
               {images.map((image, index) => (
                 <img
                   onClick={() => {
