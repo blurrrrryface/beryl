@@ -66,7 +66,7 @@ export default function VariantsList({
               <td className="py-3 px-4 align-middle">
                 <button
                   type="button"
-                  className="cursor-pointer hover: hover:text-beryl transition"
+                  className="cursor-pointer hover:text-beryl transition"
                   onClick={() => onDeleteVariant(index)}
                 >
                   <BsTrash />

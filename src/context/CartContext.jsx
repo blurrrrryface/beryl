@@ -1,5 +1,5 @@
 import { createContext, useState, useContext, useMemo, useEffect } from "react";
-import { loadProducts } from "../api/catalog";
+import { loadProducts, getFinalPrice } from "../api/catalog";
 
 const CART_STORAGE_KEY = "beryl_cart_v1";
 
@@ -45,13 +45,10 @@ export function CartProvider({ children }) {
 
         const maxStock = Number(product.size_to_quantity?.[rawItem.size] ?? 0);
 
-        const unitPrice =
-          product.is_sale && product.discount_price
-            ? Number(product.discount_price)
-            : Number(product.base_price);
+        const unitPrice = getFinalPrice(product).finalPrice;
         return {
           ...rawItem,
-          name: product.brand,
+          name: product.name,
           color: product.color,
           img_name: product.img_name,
           availableSizes: product.size_to_quantity ?? {},
@@ -200,11 +197,13 @@ export function CartProvider({ children }) {
     removeFromCart,
     clearCart,
     applyPromoCode,
+    discountAmount,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCart() {
   const ctx = useContext(CartContext);
   if (!ctx) {

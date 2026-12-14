@@ -551,6 +551,66 @@ const catalog = [
       "WZ24-SSD070-99X_F3.avif",
     ],
   ],
+  [
+    "Stretch-Poplin Midi Skirt",
+    "Women",
+    "black",
+    "Cut to a straight pencil silhouette and minimally detailed, this midi skirt from Miu Miu calls back to the brand's iconic millennium designs. The stretchy poplin style forgoes a wide waistband, instead opting for slender self-binding that's more in line with the brand's pared-back approach.",
+    1299,
+    0,
+    { xs: 33, s: 22, m: 11 },
+    false,
+    [
+      "72e6bbca61a56998e5e8d34990883117.webp",
+      "3d36eb6c8eac5a30e284d3c3bfa2f185.jpg",
+      "b585c562f92de380beee3199d48c9606.jpg",
+    ],
+    "Miu Miu",
+  ],
+  [
+    "Satin Maxi Dress",
+    "Women",
+    "black",
+    "Long and lustrous, this maxi dress from Miu Miu is elegance embodied. The drape maximises the sense of fluidity, while the sheen of the fabric lends you a distinct radiance that ensures you steal the spotlight wherever you go.",
+    2999,
+    0,
+    { xs: 12, m: 11 },
+    false,
+    [
+      "feed6eb62ec9cdf9479641bb3ef26e17.jpg",
+      "f118e5dc74b5d1843278ca9dba65986d.jpg",
+      "a52ae435ce79701f534e3072f24f13f0.jpg",
+    ],
+    "Miu Miu",
+  ],
+  [
+    "Silk-Wool Mini Dress",
+    "Women",
+    "white",
+    "Miu Miu is a label that knows how to spotlight specific features in any piece. In this mini dress, the simple, architectural silhouette brings the details into sharp focus, like the bows that adorn the neckline or the lustrous sheen of the silk-wool fabric.",
+    999,
+    699,
+    { s: 12, m: 12 },
+    true,
+    [
+      "da81b92de202ff0e3515a3b742dbc5f1.webp",
+      "528c4fdecac3afdcf37421da065a11b4.webp",
+      "e35509d8ece6fc2c905fc7818dd9f655.webp",
+    ],
+    "Miu Miu",
+  ],
+  [
+    "Cotton Fleece Zipper Jacket",
+    "Women",
+    "yellow",
+    "Patterned cotton-fleece zip jacket from Miu Miu featuring a relaxed silhouette, high stand collar, and signature chest logo detailing.",
+    699,
+    0,
+    { xs: 12, l: 12 },
+    false,
+    ["1795270811866337375.webp"],
+    "Miu Miu",
+  ],
 ];
 
 export const products = catalog.map((item, index) => {
@@ -564,6 +624,7 @@ export const products = catalog.map((item, index) => {
     size_to_quantity,
     is_sale,
     images,
+    brand = "Beryl Edit",
   ] = item;
 
   const img_names = images.map((img) => `img/${img}`);
@@ -572,7 +633,7 @@ export const products = catalog.map((item, index) => {
     product_id: String(index + 1),
     variant_id: "1",
     name,
-    brand: "Beryl Edit",
+    brand,
     category,
     color,
     description,

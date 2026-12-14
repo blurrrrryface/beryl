@@ -1,9 +1,24 @@
+import { Link } from "react-router-dom";
 import { useCart } from "../../../context/CartContext";
-import { BsTrash } from "react-icons/bs";
+import { BsTrash, BsChevronDown } from "react-icons/bs";
 
 export default function CartList() {
   const { items, removeFromCart, updateQuantity, updateSize } = useCart();
-
+  if (items.length === 0)
+    return (
+      <div className="w-full lg:flex-1 min-w-0 py-16 px-6 flex flex-col items-center justify-center text-center gap-8">
+        <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-semibold flex justify-center mt-10 md:mt-20">
+          Your cart is empty
+        </h2>
+        <Link
+          to="/all"
+          className="inline-flex items-center justify-center h-11 px-8 bg-black
+      text-white rounded-4xl hover:bg-beryl transition"
+        >
+          Show all items
+        </Link>
+      </div>
+    );
   return (
     <div className="w-full lg:flex-1 min-w-0 md:border md:border-gray-300">
       <div className="hidden md:grid md:grid-cols-[120px_1fr_120px_90px_48px] gap-4 py-3 px-4 border-b border-gray-300">
@@ -36,19 +51,22 @@ export default function CartList() {
               <p className="my-1">Color: {item.color}</p>
               <label>
                 Size:
-                <select
-                  value={item.size}
-                  onChange={(e) => updateSize(item.cartKey, e.target.value)}
-                  className="ml-2 mt-2 px-4  pb-1 bg-white border rounded-4xl border-black placeholder:text-gray-300 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer hover:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)]"
-                >
-                  {Object.entries(item.availableSizes ?? {}).map(
-                    ([size, qty]) => (
-                      <option value={size} key={size} disabled={qty <= 0}>
-                        {size} {qty <= 0 ? "(Out of stock)" : ""}
-                      </option>
-                    ),
-                  )}
-                </select>
+                <div className="relative inline-block ml-2 mt-2">
+                  <select
+                    value={item.size}
+                    onChange={(e) => updateSize(item.cartKey, e.target.value)}
+                    className="appearance-none pl-4 pr-10 py-1 bg-white border rounded-4xl border-black placeholder:text-gray-300 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer hover:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)]"
+                  >
+                    {Object.entries(item.availableSizes ?? {}).map(
+                      ([size, qty]) => (
+                        <option value={size} key={size} disabled={qty <= 0}>
+                          {size} {qty <= 0 ? "(Out of stock)" : ""}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                  <BsChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm"></BsChevronDown>
+                </div>
               </label>
             </div>
 

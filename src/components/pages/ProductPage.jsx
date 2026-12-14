@@ -1,31 +1,33 @@
-import { BsHeart, BsChevronRight } from "react-icons/bs";
+import { BsHeart, BsChevronRight, BsChevronDown } from "react-icons/bs";
 import ProductList from "../features/productPage/ProductList";
 import DrawDetailsPage from "../features/productPage/DrawDetailsPage";
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { getItem } from "../../api/catalog";
+import { useState } from "react";
+import { getFinalPrice, getItem } from "../../api/catalog";
 import { useCart } from "../../context/CartContext";
 
 export default function ProductPage() {
   const { productId, variantId } = useParams();
+
+  return (
+    <ProductPageContent
+      key={`${productId}-${variantId}`}
+      productId={productId}
+      variantId={variantId}
+    />
+  );
+}
+
+function ProductPageContent({ productId, variantId }) {
   const [activeImage, setActiveImage] = useState(0);
   const { addToCart } = useCart();
   const [limit, setLimit] = useState(4);
-  useEffect(() => {
-    setActiveImage(0);
-    const firstSize =
-      Object.keys(
-        getItem(productId, variantId)?.main_item?.size_to_quantity ?? {},
-      )[0] ?? "";
-    setSize(firstSize);
-    setLimit(4);
-  }, [productId, variantId]);
-
   const product = getItem(productId, variantId);
   const availableSizes = Object.keys(
     product?.main_item?.size_to_quantity ?? {},
   );
   const [size, setSize] = useState(availableSizes[0] ?? "");
+  const [added, setAdded] = useState(false);
 
   if (!product || !product.main_item) {
     return (
@@ -37,15 +39,7 @@ export default function ProductPage() {
 
   const { main_item, variant_of_items = [], same_item = [] } = product;
   const images = main_item.img_names ?? [];
-
-  const sameItems = Object.values(product.same_item).map((item) => ({
-    product_id: item.product_id,
-    variant_id: item.variant_id,
-    name: item.name,
-    brand: item.brand,
-    img_name: item.img_name,
-    base_price: item.old_price,
-  }));
+  const { hasDiscount, finalPrice, oldPrice } = getFinalPrice(main_item);
 
   const nextImageIndex =
     images.length > 0 ? (activeImage + 1) % images.length : 0;
@@ -72,7 +66,7 @@ export default function ProductPage() {
             </div>
 
             {/*mapping thumbnails*/}
-            <div className="flex justify-start sm:justify-center gap-4 h-full mt-6 overflow-x-auto pb-2">
+            <div className="flex justify-start sm:justify-center gap-4 h-full pt-6 overflow-x-auto pb-6">
               {images.map((image, index) => (
                 <img
                   onClick={() => {
@@ -117,17 +111,22 @@ export default function ProductPage() {
             <div className="mt-6 lg:mt-12 mb-2 flex justify-between">
               <label className="w-full">
                 Size:
-                <select
-                  value={size}
-                  onChange={(e) => setSize(e.target.value)}
-                  className="w-full mt-2 px-6 py-2 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer hover:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)]"
-                >
-                  {Object.entries(main_item.size_to_quantity).map(([size]) => (
-                    <option value={size} key={size}>
-                      {size}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    value={size}
+                    onChange={(e) => setSize(e.target.value)}
+                    className="w-full appearance-none mt-2 px-6 py-2 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer hover:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)]"
+                  >
+                    {Object.entries(main_item.size_to_quantity).map(
+                      ([size]) => (
+                        <option value={size} key={size}>
+                          {size}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                  <BsChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-0.5 text-sm" />
+                </div>
               </label>
             </div>
 
@@ -137,15 +136,36 @@ export default function ProductPage() {
               </p>
             ) : null}
 
-            <h1 className="mt-4 mb-2 text-2xl font-semibold">
-              ${main_item.base_price}
-            </h1>
+            {hasDiscount ? (
+              <h1 className="mt-4 mb-2 text-2xl font-semibold text-red-800">
+                ${finalPrice}
+                <span className="text-gray-400 line-through ml-2 font-normal">
+                  ${oldPrice}
+                </span>
+              </h1>
+            ) : (
+              <h1 className="mt-4 mb-2 text-2xl font-semibold">
+                ${finalPrice}
+              </h1>
+            )}
+
             <div className="flex items-center gap-2">
               <button
-                className="h-11 bg-black rounded-4xl w-full text-white hover:bg-beryl transition cursor-pointer"
-                onClick={() => addToCart(main_item, size)}
+                className="h-11 bg-black rounded-4xl w-full text-white enabled:hover:bg-beryl disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer"
+                onClick={() => {
+                  const res = addToCart(main_item, size);
+                  if (res.ok) {
+                    setAdded(true);
+                    setTimeout(() => setAdded(false), 1500);
+                  }
+                }}
+                disabled={currentStock <= 0}
               >
-                Add to cart
+                {currentStock <= 0
+                  ? "Out of stock"
+                  : added
+                    ? "Added to cart"
+                    : "Add to cart"}
               </button>
               <button className="bg-white p-3.5 border  border-gray-300 rounded-4xl hover:bg-beryl hover:border-white cursor-no-drop">
                 <BsHeart className="text-gray-300" />
@@ -153,7 +173,7 @@ export default function ProductPage() {
             </div>
             <hr className="border-t border-gray-300 my-6" />
             <div className="flex flex-col gap-4">
-              <DrawDetailsPage />
+              <DrawDetailsPage product={main_item} />
             </div>
           </div>
         </div>
@@ -161,13 +181,13 @@ export default function ProductPage() {
         <h1 className="mt-10">YOU MAY ALSO LIKE</h1>
         <hr className="border-t border-gray-300 my-4" />
       </div>
-      <ProductList products={sameItems.slice(0, limit)} />
+      <ProductList products={same_item.slice(0, limit)} />
       <div className="flex justify-center px-4 mb-10">
         <button
           className="h-11 w-full max-w-sm bg-black rounded-4xl disabled:opacity-50 disabled:cursor-not-allowed text-white enabled:hover:bg-beryl transition cursor-pointer"
           type="button"
           onClick={() => setLimit((prev) => prev + 12)}
-          disabled={limit >= sameItems.length}
+          disabled={limit >= same_item.length}
         >
           View more
         </button>

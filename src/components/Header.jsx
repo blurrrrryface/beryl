@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { BsCart2, BsHeart, BsPerson } from "react-icons/bs";
 import { TbSearch } from "react-icons/tb";
 import { useCart } from "../context/CartContext";
@@ -7,6 +7,19 @@ import { useState, useEffect } from "react";
 export default function Header() {
   const { totalItems } = useCart();
   const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const navigate = useNavigate();
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const trimmed = query.trim();
+    if (trimmed) {
+      navigate(`/all?q=${encodeURIComponent(trimmed)}`);
+    } else {
+      navigate("/all");
+    }
+    setIsOpen(false);
+  };
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "auto";
@@ -77,7 +90,10 @@ export default function Header() {
         </div>
 
         <search>
-          <form className="group relative flex items-center">
+          <form
+            className="group relative flex items-center"
+            onSubmit={handleSearch}
+          >
             <TbSearch className="absolute left-4 text-gray-300 group-focus-within:text-black" />
             <input
               className="border  
@@ -98,6 +114,8 @@ export default function Header() {
               id="search"
               name="search"
               placeholder="Search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
             />
           </form>
         </search>
@@ -196,7 +214,10 @@ export default function Header() {
       </div>
 
       <search className="block lg:hidden">
-        <form className="group relative flex items-center w-full mt-4">
+        <form
+          className="group relative flex items-center w-full mt-4"
+          onSubmit={handleSearch}
+        >
           <TbSearch className="absolute left-4 text-gray-300 group-focus-within:text-black" />
           <input
             className="border  
@@ -218,6 +239,8 @@ export default function Header() {
             id="search-mobile"
             name="search"
             placeholder="Search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
           />
         </form>
       </search>
@@ -300,15 +323,6 @@ export default function Header() {
             CLOTHING
           </Link>
         </nav>
-
-        <hr className="border-gray-200 border" />
-        <Link
-          onClick={() => setIsOpen(false)}
-          className="text-black hover:text-beryl transition px-5 py-4 block"
-          to="/admin"
-        >
-          ADMIN
-        </Link>
       </aside>
     </header>
   );

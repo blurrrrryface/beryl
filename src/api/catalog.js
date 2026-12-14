@@ -39,6 +39,22 @@ function saveProducts(list) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 }
 
+export function getFinalPrice(product) {
+  if (!product) return { finalPrice: 0, oldPrice: null, hasDiscount: false };
+
+  const basePrice = Number(product.base_price) || 0;
+  const discountPrice = Number(product.discount_price) || 0;
+  const hasDiscount = Boolean(
+    product.is_sale && discountPrice > 0 && discountPrice < basePrice,
+  );
+
+  return {
+    finalPrice: hasDiscount ? discountPrice : basePrice,
+    oldPrice: hasDiscount ? basePrice : null,
+    hasDiscount,
+  };
+}
+
 //get item cards func
 export function getItemCards({
   category = "",
@@ -75,9 +91,13 @@ export function getItemCards({
   });
 
   if (sort === "priceLow") {
-    result = [...result].sort((a, b) => a.base_price - b.base_price);
+    result = [...result].sort(
+      (a, b) => getFinalPrice(a).finalPrice - getFinalPrice(b).finalPrice,
+    );
   } else if (sort === "priceHigh") {
-    result = [...result].sort((a, b) => b.base_price - a.base_price);
+    result = [...result].sort(
+      (a, b) => getFinalPrice(b).finalPrice - getFinalPrice(a).finalPrice,
+    );
   }
 
   const end = typeof limit === "number" ? offset + limit : result.length;
@@ -105,15 +125,7 @@ export function getItem(productId, variantId = "1") {
         p.category === main_item.category &&
         p.product_id !== main_item.product_id,
     )
-    .slice(0, 4)
-    .map((p) => ({
-      product_id: p.product_id,
-      variant_id: p.variant_id,
-      name: p.name,
-      brand: p.brand,
-      img_name: p.img_name,
-      old_price: p.base_price,
-    }));
+    .slice(0, 4);
 
   return {
     main_item,

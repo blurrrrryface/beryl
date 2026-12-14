@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { BsXLg, BsChevronRight } from "react-icons/bs";
-export default function DrawDetailsPage() {
+export default function DrawDetailsPage({ product }) {
   const [isOpen, setIsOpen] = useState(false);
-
+  if (!product) return null;
+  const sizes = Object.entries(product.size_to_quantity ?? {})
+    .filter(([, qty]) => qty > 0)
+    .map(([size]) => size.toUpperCase())
+    .join(", ");
   return (
     <div className="text-black">
       <button
@@ -34,40 +38,21 @@ export default function DrawDetailsPage() {
             <hr className="border border-gray-300 w-full mb-10" />
 
             <h2 className="font-semibold">
-              Mango ITALIA Strappy Sandals in Purple
+              {product.brand} — {product.name}
             </h2>
 
             <p className="my-4">
-              The Mango ITALIA Sandals are crafted from premium materials in a
-              rich, vibrant purple hue. An elegant ankle strap beautifully
-              accentuates the silhouette, while the statement color perfectly
-              coordinates with the Mango summer collection for effortless
-              monochromatic or color-blocked styling.
+              {product.description || "No description available."}
             </p>
 
             <ul className="list-disc pl-5 space-y-1.5">
-              <li>
-                Vibrant purple hue adds a bold, sophisticated pop of color to
-                both day and evening outfits
-              </li>
-              <li>
-                Mid-height block heel balances elevated elegance with all-day
-                comfort and stability
-              </li>
-              <li>
-                Adjustable ankle strap ensures a secure fit and additional
-                support with every step
-              </li>
-              <li>Model is 5'11" and wearing size 7 (EU 38)</li>
+              <li>Category: {product.category}</li>
+              <li>Color: {product.color}</li>
+              <li>Available sizes: {sizes || "No sizes available."}</li>
             </ul>
-            <h2 className="mt-10 mb-4 font-semibold">FABRIC & CARE:</h2>
-            <ul className="list-disc pl-5 space-y-1.5">
-              <li>
-                Upper: 100% genuine suede leather / Sole: 100% polyurethane
-              </li>
-              <li>Made in: Portugal</li>
-            </ul>
-            <p className="my-4">Product ID: M009IT-V2026</p>
+            <p className="my-4">
+              Product ID: {product.product_id}-{product.variant_id}
+            </p>
           </div>
         </aside>
       </div>

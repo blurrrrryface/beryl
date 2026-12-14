@@ -5,13 +5,14 @@ import { useState } from "react";
 export default function CartSummary() {
   const {
     subTotal,
-    promoCode,
     salesTax,
     deliveryFee,
     total,
     applyPromoCode,
     clearCart,
     items,
+    discountAmount,
+    promoCode,
   } = useCart();
   const [discountVoucher, setDiscountVoucher] = useState("");
   const [promoMessage, setPromoMessage] = useState("");
@@ -57,13 +58,16 @@ export default function CartSummary() {
           placeholder="Discount voucher"
         />
         <button
-          className="w-32 bg-black text-white hover:bg-beryl transition rounded-3xl shrink-0 px-5 py-1.5 cursor-pointer"
+          className="w-32 border text-black font-semibold hover:bg-beryl hover:border-beryl hover:text-white transition rounded-3xl shrink-0 px-5 py-1.5 cursor-pointer"
           type="submit"
         >
           Apply
         </button>
       </form>
       {promoMessage && <p className="mt-2">{promoMessage}</p>}
+      <p className="mt-1.5 text-sm text-gray-300">
+        Demo codes: BERYL10, BERYL20, BERYL30
+      </p>
 
       <ul className="flex flex-col w-full my-10 lg:my-8 gap-6">
         <li className="flex justify-between items-center">
@@ -84,6 +88,11 @@ export default function CartSummary() {
             <span>{deliveryFee.toFixed(2)} USD</span>
           )}
         </li>
+        {discountAmount > 0 && (
+          <li className="flex justify-between items-center">
+            Discount ({promoCode})<span>-{discountAmount.toFixed(2)}USD</span>
+          </li>
+        )}
         <li className="text-[20px] font-bold flex justify-between items-center">
           Total
           <span className="text-[20px] font-bold">{total.toFixed(2)} USD</span>

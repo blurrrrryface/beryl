@@ -5,7 +5,6 @@ import ProductList from "../features/productPage/ProductList";
 import SportswearBanner from "../banners/SportswearBanner";
 import LinkTile from "../features/home/LinkTile";
 import ProductCard from "../features/productPage/ProductCard";
-import { useState, useEffect } from "react";
 import { getItemCards } from "../../api/catalog";
 
 export default function Women() {
@@ -21,8 +20,6 @@ export default function Women() {
 
   const menWearFirstTwo = menItems.slice(0, 2);
   const menWearLast = menItems[2];
-
-  //const exploreButton = <button>EXPLORE MORE &rarr;</button>;
   return (
     <div>
       <BannerMainWomen />
@@ -40,12 +37,14 @@ export default function Women() {
           linkTo="newSales"
         >
           {newTrendsItems.slice(0, 2).map((item) => (
-            <img key={item} src={item.img_name} alt="New trends" />
+            <img
+              key={`${item.product_id}-${item.variant_id}`}
+              src={item.img_name}
+              alt="New trends"
+            />
           ))}
         </LinkTile>
       </ProductList>
-
-      {/* <ProductList theme="default" products={products}></ProductList> */}
       <SportswearBanner />
 
       <ProductList title="MEN WEAR">
@@ -59,7 +58,11 @@ export default function Women() {
 
         <LinkTile title="SHOW ALL MEN CLOTHES" linkText="SHOP NOW" linkTo="men">
           {menWearFirstTwo.slice(0, 2).map((item) => (
-            <img key={item} src={item.img_name} alt="Men clothes" />
+            <img
+              key={`${item.product_id}-${item.variant_id}`}
+              src={item.img_name}
+              alt="Men clothes"
+            />
           ))}
         </LinkTile>
 
@@ -67,8 +70,6 @@ export default function Women() {
           <ProductCard product={menWearLast} theme="default"></ProductCard>
         )}
       </ProductList>
-
-      {/* <ProductList theme="default" products={products}></ProductList> */}
       <MiuMiuCollection />
     </div>
   );

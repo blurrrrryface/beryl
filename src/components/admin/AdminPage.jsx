@@ -20,10 +20,8 @@ function fileToDataURL(file) {
 
 export default function AdminPage() {
   const [variantsArray, setVariantsArray] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [successMessage, setSuccessMessage] = useState(null);
   const [items, setItems] = useState(() => loadProducts());
+  const [search, setSearch] = useState("");
 
   //add variant
   const handleAddVariant = (newVariant) => {
@@ -32,6 +30,10 @@ export default function AdminPage() {
 
   //delete variant
   const handleDeleteVariant = (indexToDelete) => {
+    const target = variantsArray[indexToDelete];
+    target?.images?.forEach((file) => {
+      if (file?.preview) URL.revokeObjectURL(file.preview);
+    });
     setVariantsArray((prev) =>
       prev.filter((_, index) => index !== indexToDelete),
     );
@@ -55,6 +57,12 @@ export default function AdminPage() {
       );
       createProduct(preparedVariants);
       setItems(loadProducts());
+
+      variantsArray.forEach((variant) => {
+        variant.images?.forEach((file) => {
+          if (file?.preview) URL.revokeObjectURL(file.preview);
+        });
+      });
       setVariantsArray([]);
     } catch (error) {
       console.error("failed to save item" + error);
@@ -65,6 +73,14 @@ export default function AdminPage() {
     deleteProductVariant(productId, variantId);
     setItems(loadProducts());
   };
+
+  const normalizedSearch = search.trim().toLowerCase();
+  const filteredItems = items.filter((item) => {
+    if (!normalizedSearch) return true;
+    return `${item.name} ${item.brand}`
+      .toLowerCase()
+      .includes(normalizedSearch);
+  });
 
   return (
     <main className="px-9 w-full text-black">
@@ -79,7 +95,10 @@ export default function AdminPage() {
         <h1 className="text-2xl font-semibold px-6 pb-3">Items List</h1>
       </div>
       <div className="flex justify-center my-6">
-        <form className="group relative flex items-center">
+        <form
+          className="group relative flex items-center"
+          onSubmit={(e) => e.preventDefault()}
+        >
           <TbSearch className="absolute left-4 text-gray-300 group-focus-within:text-black" />
           <input
             className="border  
@@ -100,10 +119,12 @@ export default function AdminPage() {
             id="search"
             name="search"
             placeholder="Search by Brand or Name"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
         </form>
       </div>
-      <ItemsList items={items} onDeleteItem={handleDeleteItem} />
+      <ItemsList items={filteredItems} onDeleteItem={handleDeleteItem} />
     </main>
   );
 }
