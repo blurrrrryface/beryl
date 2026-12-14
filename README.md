@@ -15,18 +15,17 @@ panel backed by a `localStorage` mock API layer.
 
 ---
 ## Preview
-<img width="800" height="380" alt="lv_0_20261214200745-ezgif com-video-to-gif-converter (1)" src="https://github.com/user-attachments/assets/1f26a522-2e43-4825-8ea3-ac42cdfaeb28" />
+### Home page & Product page
+<img width="1280" alt="Beryl home page and product page" src="https://github.com/user-attachments/assets/1f26a522-2e43-4825-8ea3-ac42cdfaeb28" />
 
-<img width="800" height="380" alt="lv_0_20261214200833-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/653eb0cb-295e-4277-bc06-72a43aa6846c" />
+### Cart
+<img width="1280" alt="Beryl cart" src="https://github.com/user-attachments/assets/653eb0cb-295e-4277-bc06-72a43aa6846c" />
 
+### Catalog page
+<img width="1280" alt="Beryl catalog" src="https://github.com/user-attachments/assets/8cbbbb71-224b-4699-b373-9d2a9a2d9042" />
 
-<img width="800" height="384" alt="lv_0_20261214200904-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/8cbbbb71-224b-4699-b373-9d2a9a2d9042" />
-
-<img width="800" height="378" alt="lv_0_20261214200927-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/f86f2ff2-641e-47c9-9257-3f814f413911" />
-
-
-
-
+### Admin page
+<img width="1280" alt="Beryl admin page" src="https://github.com/user-attachments/assets/f86f2ff2-641e-47c9-9257-3f814f413911" />
 
 
 ## Key Features & Engineering Highlights
