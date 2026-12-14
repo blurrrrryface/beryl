@@ -1,4 +1,4 @@
-import { BsHeart, BsChevronRight, BsChevronDown } from "react-icons/bs";
+import { BsHeart, BsChevronDown } from "react-icons/bs";
 import ProductList from "../features/productPage/ProductList";
 import DrawDetailsPage from "../features/productPage/DrawDetailsPage";
 import { useParams, Link } from "react-router-dom";
@@ -82,12 +82,7 @@ function ProductPageContent({ productId, variantId }) {
           </div>
 
           <div className="w-full lg:w-md shrink-0 lg:border lg:border-gray-300 p-5 sm:p-6 lg:p-9">
-            <div className="flex items-center gap-2">
-              <img src="/image 74.png" />
-              <BsChevronRight className="text-[20px]" />
-            </div>
-
-            <h2 className="text-xl font-semibold my-2">{main_item.brand}</h2>
+            <h2 className="text-3xl font-semibold mb-2">{main_item.brand}</h2>
             <h3 className="text-xl my-2">{main_item.name}</h3>
             <p className="mt-8">Color: {main_item.color}</p>
             <div className="flex flex-wrap gap-2 mb-4 mt-2">
