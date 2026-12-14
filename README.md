@@ -11,6 +11,24 @@ Designed as a full client-side storefront with real shopping-cart domain
 logic, URL-driven search and filtering, and an interactive CRUD admin
 panel backed by a `localStorage` mock API layer.
 
+🔗 **[Live Demo on Vercel](https://beryl-shop.vercel.app/)**
+
+---
+## Preview
+<img width="800" height="380" alt="lv_0_20261214200745-ezgif com-video-to-gif-converter (1)" src="https://github.com/user-attachments/assets/1f26a522-2e43-4825-8ea3-ac42cdfaeb28" />
+
+<img width="800" height="380" alt="lv_0_20261214200833-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/653eb0cb-295e-4277-bc06-72a43aa6846c" />
+
+
+<img width="800" height="384" alt="lv_0_20261214200904-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/8cbbbb71-224b-4699-b373-9d2a9a2d9042" />
+
+<img width="800" height="378" alt="lv_0_20261214200927-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/f86f2ff2-641e-47c9-9257-3f814f413911" />
+
+
+
+
+
+
 ## Key Features & Engineering Highlights
 
 ### Storefront & Catalog
