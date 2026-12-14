@@ -74,11 +74,14 @@ export default function ItemsList({ items = [], onDeleteItem }) {
               <td className="py-3 px-4 align-middle">
                 {item.is_sale ? "Yes" : "No"}
               </td>
-              <td className="py-3 px-4 align-middle ">
-                <BsTrash
-                  className="hover:text-beryl transition cursor-pointer"
+              <td className="py-3 px-4 align-middle">
+                <button
+                  type="button"
+                  className="cursor-pointer hover:text-beryl transition"
                   onClick={() => onDeleteItem(item.product_id, item.variant_id)}
-                />
+                >
+                  <BsTrash />
+                </button>
               </td>
             </tr>
           ))
