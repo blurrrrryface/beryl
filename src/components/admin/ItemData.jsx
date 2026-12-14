@@ -1,7 +1,7 @@
 import { useDropzone } from "react-dropzone";
 import { useForm, useFieldArray } from "react-hook-form";
 import { useState } from "react";
-import { BsImage } from "react-icons/bs";
+import { BsImage, BsChevronDown } from "react-icons/bs";
 import { BsTrash } from "react-icons/bs";
 
 export default function ItemData({ onSaveVariant }) {
@@ -126,19 +126,22 @@ export default function ItemData({ onSaveVariant }) {
                   </label>
                   <label className="flex flex-col gap-2">
                     Color
-                    <select
-                      {...register("color", { required: true })}
-                      className="bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition"
-                    >
-                      <option value="black">Black</option>
-                      <option value="red">Red</option>
-                      <option value="green">Green</option>
-                      <option value="yellow">Yellow</option>
-                      <option value="blue">Blue</option>
-                      <option value="magenta">Magenta</option>
-                      <option value="cyan">Cyan</option>
-                      <option value="white">White</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        {...register("color", { required: true })}
+                        className="appearance-none w-full bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 pl-4 pr-10 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer"
+                      >
+                        <option value="black">Black</option>
+                        <option value="red">Red</option>
+                        <option value="green">Green</option>
+                        <option value="yellow">Yellow</option>
+                        <option value="blue">Blue</option>
+                        <option value="magenta">Magenta</option>
+                        <option value="cyan">Cyan</option>
+                        <option value="white">White</option>
+                      </select>
+                      <BsChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm"></BsChevronDown>
+                    </div>
                   </label>
                 </div>
               </div>
@@ -227,17 +230,20 @@ export default function ItemData({ onSaveVariant }) {
                   <div className="flex justify-between gap-4">
                     <label className="flex flex-col gap-2">
                       Size
-                      <select
-                        {...register(`variants.${index}.size`)}
-                        className="w-32 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition"
-                      >
-                        <option value="xs">XS</option>
-                        <option value="s">S</option>
-                        <option value="m">M</option>
-                        <option value="l">L</option>
-                        <option value="xl">XL</option>
-                        <option value="xxl">XXL</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          {...register(`variants.${index}.size`)}
+                          className="appearance-none w-32 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 pl-4 pr-10 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer"
+                        >
+                          <option value="xs">XS</option>
+                          <option value="s">S</option>
+                          <option value="m">M</option>
+                          <option value="l">L</option>
+                          <option value="xl">XL</option>
+                          <option value="xxl">XXL</option>
+                        </select>
+                        <BsChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm"></BsChevronDown>
+                      </div>
                     </label>
 
                     <label className="flex flex-col gap-2 flex-1">

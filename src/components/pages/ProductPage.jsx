@@ -1,4 +1,4 @@
-import { BsHeart, BsChevronRight } from "react-icons/bs";
+import { BsHeart, BsChevronRight, BsChevronDown } from "react-icons/bs";
 import ProductList from "../features/productPage/ProductList";
 import DrawDetailsPage from "../features/productPage/DrawDetailsPage";
 import { useParams, Link } from "react-router-dom";
@@ -111,17 +111,22 @@ function ProductPageContent({ productId, variantId }) {
             <div className="mt-6 lg:mt-12 mb-2 flex justify-between">
               <label className="w-full">
                 Size:
-                <select
-                  value={size}
-                  onChange={(e) => setSize(e.target.value)}
-                  className="w-full mt-2 px-6 py-2 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer hover:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)]"
-                >
-                  {Object.entries(main_item.size_to_quantity).map(([size]) => (
-                    <option value={size} key={size}>
-                      {size}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    value={size}
+                    onChange={(e) => setSize(e.target.value)}
+                    className="w-full appearance-none mt-2 px-6 py-2 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition cursor-pointer hover:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)]"
+                  >
+                    {Object.entries(main_item.size_to_quantity).map(
+                      ([size]) => (
+                        <option value={size} key={size}>
+                          {size}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                  <BsChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-0.5 text-sm" />
+                </div>
               </label>
             </div>
 

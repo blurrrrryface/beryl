@@ -2,6 +2,7 @@ import ProductList from "../features/productPage/ProductList";
 import { getItemCards } from "../../api/catalog";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { BsChevronDown } from "react-icons/bs";
 
 export default function NewSales({ title, category = "", isSale }) {
   const [sort, setSort] = useState("");
@@ -42,34 +43,40 @@ export default function NewSales({ title, category = "", isSale }) {
           <div className="grid grid-cols-[1fr_1fr_auto] sm:flex sm:flex-wrap justify-between gap-3 sm:gap-6 items-center">
             <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
               <span>Sort by:</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                className="bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition w-full sm:w-auto cursor-pointer"
-              >
-                <option value="">Default</option>
-                <option value="priceLow">Low price</option>
-                <option value="priceHigh">High price</option>
-              </select>
+              <div className="relative">
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                  className="appearance-none pr-10 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 pl-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition w-full sm:w-auto cursor-pointer"
+                >
+                  <option value="">Default</option>
+                  <option value="priceLow">Low price</option>
+                  <option value="priceHigh">High price</option>
+                </select>
+                <BsChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm" />
+              </div>
             </label>
 
             <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
               <span>Color:</span>
-              <select
-                value={color}
-                onChange={(e) => setColor(e.target.value)}
-                className="bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 px-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition w-full sm:w-auto cursor-pointer"
-              >
-                <option value="">All colors</option>
-                <option value="black">Black</option>
-                <option value="red">Red</option>
-                <option value="green">Green</option>
-                <option value="yellow">Yellow</option>
-                <option value="blue">Blue</option>
-                <option value="magenta">Magenta</option>
-                <option value="cyan">Cyan</option>
-                <option value="white">White</option>
-              </select>
+              <div className="relative">
+                <select
+                  value={color}
+                  onChange={(e) => setColor(e.target.value)}
+                  className="appearance-none pr-10 bg-white border rounded-4xl border-gray-300 placeholder:text-gray-300 pl-4 py-2 focus:shadow-[0_0_10px_0px_rgba(47,177,141,0.9)] outline-none focus:border-black transition w-full sm:w-auto cursor-pointer"
+                >
+                  <option value="">All colors</option>
+                  <option value="black">Black</option>
+                  <option value="red">Red</option>
+                  <option value="green">Green</option>
+                  <option value="yellow">Yellow</option>
+                  <option value="blue">Blue</option>
+                  <option value="magenta">Magenta</option>
+                  <option value="cyan">Cyan</option>
+                  <option value="white">White</option>
+                </select>
+                <BsChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm" />
+              </div>
             </label>
             <button
               type="button"
