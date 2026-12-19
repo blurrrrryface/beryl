@@ -41,6 +41,7 @@ export default function Women() {
               key={`${item.product_id}-${item.variant_id}`}
               src={item.img_name}
               alt="New trends"
+              className="w-full h-full min-h-0 object-cover object-top"
             />
           ))}
         </LinkTile>
@@ -62,6 +63,7 @@ export default function Women() {
               key={`${item.product_id}-${item.variant_id}`}
               src={item.img_name}
               alt="Men clothes"
+              className="w-full h-full min-h-0 object-cover object-top"
             />
           ))}
         </LinkTile>

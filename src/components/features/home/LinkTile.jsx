@@ -18,7 +18,7 @@ export default function LinkTile({ title, linkText, linkTo, children }) {
       </Link>
 
       {children && (
-        <div className="hidden lg:grid lg:grid-cols-2 lg:gap-6 lg:h-60">
+        <div className="hidden lg:grid lg:grid-cols-2 lg:grid-rows-1 lg:gap-6 lg:h-60">
           {children}
         </div>
       )}
